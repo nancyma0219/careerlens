@@ -1,4 +1,5 @@
 import json, os, secrets, time, threading, html
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
@@ -46,7 +47,7 @@ def get(sid):
 def new_session(facts,requirements,jd,resume,model):
     return {'facts':facts,'requirements':requirements,'jd':jd,'job':None,'resume':resume,'model':model,'bullets':[],'history':[],'revision':0,'basis':0,
             'supplement':'','last':time.time(),'mutex':threading.RLock(),'pending_fact':None,'inbox':[],'packets':{},'hunts':{},'active_hunt':None,
-            'tracker':{},'seen_jobs':set(),'watch':None,'deleted':False}
+            'tracker':{},'seen_jobs':set(),'watch':None,'deleted':False,'docs':{}}
 
 def cancel_session(s):
     s['deleted']=True
@@ -54,7 +55,11 @@ def cancel_session(s):
 
 def snapshot(s):
     return {'facts':dump(s['facts']),'requirements':dump(s['requirements']),'bullets':s['bullets'],'history':s['history'],'trace':list(s['model'].trace),'revision':s['revision'],'pending_fact':s.get('pending_fact'),'jd':s['jd'],'job':s.get('job'),'resume':s['resume'],'supplement':s['supplement'],'material':s.get('material') if s.get('material',{}).get('revision')==s['basis'] else None,
-            'inbox_new':sum(i['status']=='new' for i in s.get('inbox',[])),'active_hunt':s.get('active_hunt'),'last_hunt':next(reversed(s['hunts']),None),'tracing_configured':tracing_enabled()}
+            'docs':current_docs(s),'inbox_new':sum(i['status']=='new' for i in s.get('inbox',[])),'active_hunt':s.get('active_hunt'),'last_hunt':next(reversed(s['hunts']),None),'tracing_configured':tracing_enabled()}
+
+def current_docs(s):
+    """Documents stay valid while the evidence bank and target job are unchanged."""
+    return {k:d for k,d in s.get('docs',{}).items() if d.get('basis')==s['basis']}
 
 def fail(e):
     # Don't disclose provider errors or candidate data to public callers.
@@ -66,6 +71,15 @@ def fail(e):
 def home(): return FileResponse(ROOT/'index.html')
 @app.get('/sample')
 def sample(): return json.loads((ROOT/'samples/demo.json').read_text())
+class ResumeFile(BaseModel):
+    filename:str=Field(max_length=200)
+    data:str=Field(max_length=7_000_000)
+@app.post('/api/resume-file')
+def resume_file(req:ResumeFile):
+    from resume_file import read_resume_file
+    try: return read_resume_file(req.filename, req.data)
+    except ValueError as e: raise HTTPException(400,str(e))
+    except Exception: raise HTTPException(400,'This file could not be read. Try another format, or paste the text.')
 @app.get('/health')
 def health(): return {'status':'ok'}
 @app.post('/api/session')
@@ -301,6 +315,7 @@ from hunter import Hunt, HuntRequest
 from jobs import Boards, load_directory, search, fetch_url, search_market, adzuna_enabled
 from schemas import Requirement
 from fixtures import load_market, make_get
+from location import Where, from_text
 BOARDS=Boards()
 MAX_ACTIVE_HUNTS=3
 HUNT_SLOTS=threading.BoundedSemaphore(MAX_ACTIVE_HUNTS)
@@ -321,12 +336,12 @@ class SessionPort:
             row=self.s['tracker'].setdefault(p.id,{**p.brief(),'stage':'saved','coverage':None})
             if coverage is not None: row['coverage']=coverage
             if stage and STAGES.index(stage)>STAGES.index(row['stage']): row['stage']=stage
-    def add_packet(self,run_id,posting,screened,bullets,history,letter,facts_count):
+    def add_packet(self,run_id,posting,screened,bullets,history,letter,facts_count,docs=None):
         with self.s['mutex']:
             if self.s['deleted']: return
             pid=secrets.token_urlsafe(6)
             self.s['packets'][pid]={'id':pid,'run_id':run_id,'job':posting.brief(),'jd':posting.text,'requirements':screened['requirements'],'coverage':screened['coverage'],
-                'required_gaps':screened['required_gaps'],'bullets':bullets,'history':history,'letter':letter,'facts_count':facts_count,'created':time.time()}
+                'required_gaps':screened['required_gaps'],'bullets':bullets,'history':history,'letter':letter,'docs':docs or {},'facts_count':facts_count,'created':time.time()}
         self.track(posting,'drafted',screened['coverage'])
         self.add_inbox('packet',run_id=run_id,packet_id=pid,job=posting.brief(),coverage=screened['coverage'],
             verified=sum(b['status']=='pending' for b in bullets),kept=sum(b['status']=='fallback' for b in bullets))
@@ -342,6 +357,14 @@ class SessionPort:
 
 @app.get('/api/companies')
 def companies(): return {'companies':load_directory(),'adzuna':adzuna_enabled()}
+class CompanyCheck(BaseModel):
+    names:list[str]=Field(max_length=15)
+@app.post('/api/companies/check')
+def companies_check(req:CompanyCheck):
+    from jobs import check_company
+    names=[n.strip()[:80] for n in dict.fromkeys(req.names) if n.strip()][:15]
+    with ThreadPoolExecutor(max_workers=8) as pool:  # parallel fan-out
+        return {'companies':list(pool.map(lambda n: check_company(BOARDS,n),names))}
 
 @app.post('/api/session/{sid}/hunt')
 def start_hunt(sid:str,req:HuntRequest):
@@ -349,13 +372,13 @@ def start_hunt(sid:str,req:HuntRequest):
     with s['mutex']:
         if req.demo_market:
             # Real model on explicitly selected synthetic job data; no live board calls.
-            fixture=load_market(); req=req.model_copy(update={'mode':'companies','companies':fixture['request']['companies'],'location':'New York','keywords':fixture['request']['keywords']})
+            fixture=load_market(); req=req.model_copy(update={'mode':'companies','companies':fixture['request']['companies'],'location':'New York','where':Where(scope='city',value='New York'),'keywords':fixture['request']['keywords']})
         if s['deleted']: raise HTTPException(404,'Session deleted.')
         if s['active_hunt']: raise HTTPException(409,'A hunt is already running for this session.')
         if req.mode=='companies' and not req.companies: raise HTTPException(422,'List at least one company, or choose another search mode.')
         if not HUNT_SLOTS.acquire(blocking=False): raise HTTPException(503,'Too many hunts running right now; try again shortly.')
         boards=Boards(make_get(fixture)) if req.demo_market else BOARDS
-        h=Hunt(s['model'],s['facts'],req,boards,SessionPort(s),market_get=boards.get); s['hunts'][h.id]=h; s['active_hunt']=h.id
+        h=Hunt(s['model'],s['facts'],req,boards,SessionPort(s),market_get=boards.get); h.resume_text=s['resume']; s['hunts'][h.id]=h; s['active_hunt']=h.id
         h.log('system','plan',f'Started with {len(s["facts"])} evidence items. Goal: {req.goal}')
     def worker():
         if s['deleted']: h.cancel.set()
@@ -424,7 +447,8 @@ def open_packet(sid:str,pid:str):
         if p['facts_count']!=len(s['facts']): raise HTTPException(409,'Evidence changed since this packet was drafted. Re-screen the job and prepare a new draft.')
         basis=s['basis']+1
         s.update(jd=p['jd'],job=p['job'],requirements=[Requirement(**r) for r in p['requirements']],bullets=copy.deepcopy(p['bullets']),history=copy.deepcopy(p['history']),
-                 pending_fact=None,revision=s['revision']+1,basis=basis,material={**copy.deepcopy(p['letter']),'id':secrets.token_urlsafe(16),'kind':'cover_letter','revision':basis})
+                 pending_fact=None,revision=s['revision']+1,basis=basis,material={**copy.deepcopy(p['letter']),'id':secrets.token_urlsafe(16),'kind':'cover_letter','revision':basis},
+                 docs={k:{**copy.deepcopy(d),'basis':basis} for k,d in p.get('docs',{}).items()})
         for i in s['inbox']:
             if i.get('packet_id')==pid: i['status']='done'
         return {**snapshot(s),'material':s['material']}
@@ -492,8 +516,9 @@ def watch(sid:str):
     s=get(sid)
     with s['mutex']: w=s['watch']
     if not w: raise HTTPException(409,'Run a hunt first so there is something to watch.')
-    if w.get('mode')=='market': found,report,total=search_market(BOARDS.get,w['keywords'],w['location'],w.get('sectors',[]),limit=50)
-    else: found,report,total=search(BOARDS,w['companies'],w['keywords'],w['location'],limit=50)
+    where=Where(**w['where']) if w.get('where') else from_text(w.get('location',''))
+    if w.get('mode')=='market': found,report,total=search_market(BOARDS.get,w['keywords'],where,w.get('sectors',[]),limit=50)
+    else: found,report,total=search(BOARDS,w['companies'],w['keywords'],where,limit=50)
     with s['mutex']:
         new=[p for p in found if p.id not in s['seen_jobs']]; s['seen_jobs'].update(p.id for p in found)
     item=SessionPort(s).add_inbox('new_jobs',jobs=[p.brief() for p in new[:10]],checked=len(found),boards=report) if new else None
@@ -527,3 +552,68 @@ def set_stage(sid:str,job_id:str,req:Stage):
         if not row: raise HTTPException(404,'Unknown job.')
         row['stage']=req.stage  # the candidate records what they did; the agent never applies
         return {'tracker':sorted(s['tracker'].values(),key=lambda r:-(r['coverage'] or 0))}
+
+
+# ---------------------------------------------------------------------------
+# Complete application documents: generate, review as a whole, edit, approve once, export.
+from fastapi.responses import Response
+from documents import build_resume, build_letter, recheck_edit, flagged, to_docx
+DOC_KINDS={'resume','letter'}
+
+class DocRequest(BaseModel):
+    motivation:str=Field(default='',max_length=1000)
+class DocEdit(BaseModel):
+    text:str=Field(min_length=20,max_length=20000)
+class DocApprove(BaseModel):
+    acknowledge_flags:bool=False
+
+def doc_for(s,kind):
+    if kind not in DOC_KINDS: raise HTTPException(404,'Unknown document.')
+    d=current_docs(s).get(kind)
+    if not d: raise HTTPException(409,'Generate this document for the current job first.')
+    return d
+
+@app.post('/api/session/{sid}/documents/{kind}')
+def make_document(sid:str,kind:str,req:DocRequest):
+    s=get(sid)
+    if kind not in DOC_KINDS: raise HTTPException(404,'Unknown document.')
+    with s['mutex']:
+        if not s['jd']: raise HTTPException(409,'Choose a job first.')
+        try:
+            if kind=='resume': d=build_resume(s['model'],s['facts'],s['resume'],s['jd'],s['requirements'],s.get('job'))
+            else: d=build_letter(s['model'],s['facts'],s['resume'],s['jd'],s['requirements'],s.get('job'),req.motivation)
+        except Exception as e: fail(e)
+        d['basis']=s['basis']; s['docs'][kind]=d
+        return d
+
+@app.put('/api/session/{sid}/documents/{kind}')
+def edit_document(sid:str,kind:str,req:DocEdit):
+    s=get(sid)
+    with s['mutex']:
+        d=doc_for(s,kind)
+        try: return recheck_edit(s['model'],d,req.text,s['facts'],s['resume'],s['jd'])
+        except Exception as e: fail(e)
+
+@app.post('/api/session/{sid}/documents/{kind}/approve')
+def approve_document(sid:str,kind:str,req:DocApprove):
+    s=get(sid)
+    with s['mutex']:
+        d=doc_for(s,kind); bad=flagged(d)
+        if bad and not req.acknowledge_flags:
+            raise HTTPException(409,f'{len(bad)} highlighted sentence(s) are not supported by your evidence. Fix or remove them, or confirm you take responsibility for them.')
+        d['approved']=True; d['approved_with_flags']=len(bad)
+        return d
+
+@app.get('/api/session/{sid}/documents/{kind}/export')
+def export_document(sid:str,kind:str,format:str='text'):
+    s=get(sid)
+    with s['mutex']:
+        d=doc_for(s,kind)
+        if not d['approved']: raise HTTPException(409,'Review and approve the document before exporting.')
+        company=((d.get('job') or {}).get('company') or 'role').replace(' ','-')
+        name=f"{'resume' if kind=='resume' else 'cover-letter'}-{company}"
+        if format=='text': return {'text':d['text'],'filename':name+'.txt'}
+        if format=='docx':
+            return Response(to_docx(d),media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                            headers={'Content-Disposition':f'attachment; filename="{name}.docx"'})
+        raise HTTPException(400,'Format must be text or docx.')

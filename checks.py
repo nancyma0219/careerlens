@@ -2,7 +2,7 @@ import re
 from schemas import Bullet, Fact
 
 # Intentionally conservative: these are screening rules, not proof of entailment.
-SKILLS = ['Python','SQL','Java','JavaScript','TypeScript','Kubernetes','Docker','Spark','Airflow','Temporal','AWS','GCP','Azure','PyTorch','TensorFlow','MongoDB','FastAPI','React','Terraform','Kafka','Redis','PostgreSQL','Tableau','Excel','C++','Go','R','LLM','OCR','Git','Linux','Snowflake','Databricks','Hadoop','Scala','Rust','CI/CD']
+SKILLS = ['Python','SQL','Java','JavaScript','TypeScript','Kubernetes','Docker','Spark','Airflow','Temporal','AWS','GCP','Azure','PyTorch','TensorFlow','MongoDB','FastAPI','React','Terraform','Kafka','Redis','PostgreSQL','Tableau','Excel','C++','Go','R','LLM','OCR','Git','Linux','Snowflake','Databricks','Hadoop','Scala','Rust','CI/CD','pandas','scikit-learn','Looker','dbt','Plotly','Power BI','NumPy','Jupyter','BigQuery','Redshift']
 ALIASES = {'k8s':'kubernetes','postgres':'postgresql','apache spark':'spark','amazon web services':'aws','google cloud platform':'gcp'}
 def normalize(t):
     t=t.casefold()

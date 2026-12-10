@@ -1,1 +1,4 @@
-{"deploy_url":"REPLACE_WITH_CLOUD_RUN_URL","authors":["REPLACE_WITH_YOUR_UNI"]}
+{
+  "deploy_url": "https://careerlens-git-322217288782.europe-west1.run.app",
+  "authors": ["ym3124"]
+}

@@ -2,44 +2,45 @@
 
 **Real experience. Clearer opportunities. Better decisions.** An evidence-first job-hunt agent for students and early-career applicants.
 
-**Deployment:** `REPLACE_WITH_CLOUD_RUN_URL`
+**Deployment:** https://careerlens-git-322217288782.europe-west1.run.app (Columbia accounts only)
 
 ## Product workflow
 
-1. **Profile:** paste a resume and optional project details. Extract exact source quotes into an evidence bank. Download/import a private Career Passport to reuse your source material and confirmed clarifications; imported content is extracted again, not trusted as approved output.
-2. **Find jobs:** state a goal, select a search scope, and set location, career stage, experience and sponsorship preferences. The Hunter orchestrator calls public job-board tools, screens promising postings in parallel, ranks screened roles by explicit constraints and evidence coverage, and prepares a bounded number of application drafts.
-3. **Inbox and tracker:** receive shortlists, clarification questions and drafts. Open any screened role to inspect requirements, answer questions and re-screen. The tracker records user-reported stages. Check for new results manually. Stop a running hunt if needed.
-4. **Workbench:** use a discovered posting or paste a JD. Review evidence gaps, compare roles, and generate resume changes, cover-letter bodies and application answers. Every proposed factual claim is checked against cited evidence; rejected resume changes preserve the original. Editing resets approval and triggers re-verification. Export requires human review. Optional motivation text is scoped to the draft, not silently added to the experience bank.
-5. **Interview:** generate preparation questions and evaluate practice answers against the same evidence bank and role. The coaching feedback is not an expert-validated assessment.
+The app is a four-step guided flow.
 
-CareerLens does not submit applications, guarantee hiring eligibility, or independently authenticate user-provided experience. Coverage is an explanatory heuristic, not a hiring probability. A known conflict is not offset by a high skill score. Uncertain eligibility is marked for review; never infer a visa or legal eligibility determination from a missing fact.
+1. **Your profile:** upload a resume as PDF, Word (.docx) or text, or paste it (or use the fictional sample candidate, Alex Rivera), plus optional extra details. The file is converted to text you can check before anything is read (`resume_file.py`). CareerLens extracts exact source quotes into an evidence bank, shown grouped by experience; internal evidence IDs are never shown, only "From: <experience>".
+2. **Find jobs:** state a goal and job titles, choose which companies (agent-chosen, only named companies, or a broad sweep), and set a structured location (city/metro, state, anywhere in the US, remote only, or anywhere, plus "also include US remote roles"), career stage, experience and visa preferences. The Hunter orchestrator calls public job-board tools (Greenhouse, Lever, Ashby), screens promising postings in parallel, ranks them by explicit constraints and evidence coverage, and drafts a bounded number of applications. You can also paste a single job link from almost any career site (Greenhouse, Lever, Ashby, Workday, or any page with schema.org JobPosting data; `anylink.py`, public addresses only) or the description itself, and go straight to step 4. LinkedIn and Indeed are not fetched (login and terms); the user pastes the text. With "Only companies I name", each name is first checked for a readable public board and explained if it has none.
+3. **Matches:** ranked jobs with evidence fit, constraint status (no conflicts / check before applying / doesn't fit your filters) and what matches or is missing per requirement. Agent-drafted applications, optional questions from the agent (it never waits for answers; answers are added only after explicit confirmation), a check for new postings, and a user-maintained application tracker (CSV export).
+4. **Application:** resume changes as a checklist the user applies to their own resume file (so their template and formatting stay theirs): an optional job-specific summary, a better order of entries, reworded bullets with the reason and source for each, and their own skills lines reordered so skills named in the posting come first. Then a complete four-paragraph cover letter (optional motivation in the user's own words). Every sentence about the candidate is audited against cited evidence; statements about the employer must come from the posting. Unsupported resume suggestions are marked and cannot be copied; unsupported letter sentences are highlighted in a whole-document review. Letter edits are re-checked, approval is required before export, and approving with highlighted sentences needs explicit acknowledgement. The letter exports as Word (.docx) or plain text. Interview practice uses the same evidence and role.
+
+CareerLens does not submit applications, guarantee hiring eligibility, or independently authenticate user-provided experience. Evidence fit is an explanatory heuristic, not a hiring probability. A known conflict is not offset by a high skill score. Uncertain eligibility is marked for review; never infer a visa or legal eligibility determination from a missing fact.
 
 ## Three grader tasks
 
-**1. Discover and screen jobs.** Load the sample candidate, build the evidence bank, then start a Hunt with one draft. Real search is the default. For a repeatable test of orchestration, explicitly select **Fictional demo market** before starting; this calls the configured model on fixed fictional board responses, not the live market. Watch the activity log and ranked table. Expect ranked results, explicit constraint statuses, and an inbox shortlist or a truthful partial/no-results/failure state. With a successful fixture run, a suitable fictional role should receive a draft; the senior/wrong-location traps must not receive automatic drafts. Fixture roles are labeled fictional and have no external application links. Real job availability and model tool choices vary.
+**1. Discover and screen jobs.** In step 1 click **Just exploring? Use a sample candidate** (or upload any PDF/Word resume), then **Read my resume**. In step 2 click **Fill with sample goal** and **Start searching** (one draft by default). Real job boards are the default. For a repeatable test, open **Testing option** and tick the fictional job market first. Watch "What the agent is doing". When it finishes, the app moves to **Matches**: expect ranked results with constraint statuses and a drafted application, or a truthful partial/no-results/failure summary. In the fictional market the suitable role receives a draft; the senior and wrong-location traps must not.
 
-**2. Review before export.** Open a ready draft in the inbox. Try exporting before reviewing: the backend rejects an incomplete review. Approve one valid revision and reject another, and resolve all remaining pending items. Export the resume and evidence report. Rejected/fallback items retain their original wording. For application materials, review each valid claim; no approved claims means no export. Edit a bullet to assert unsupported Kubernetes experience and attempt re-verification: it must not become exportable. A role can also be opened from the shortlist without automatically preparing a draft.
+**2. Review before export.** Open the drafted application (or any match with **Open application**). In **Resume changes**, check the checklist: each reworded bullet shows the old line, the new line, why, and which experience it comes from; skills lines are only reordered. Then open **Cover letter** and click **Write cover letter**. Click **Edit text**, add a sentence claiming Kubernetes experience, and **Save and re-check**: the sentence is highlighted and listed as unsupported. Approving now requires an explicit acknowledgement, and export is only offered after approval. Remove the sentence, approve, and download the Word file or copy the text.
 
-**3. Discover rather than invent.** Select the sample AI infrastructure JD and match it against the original profile. Inspect the missing/partial requirements. If the orchestration question is present, answer with `I used Temporal to support asynchronous document processing workflows. I did not use Kubernetes.` Select the relevant internship, propose the clarification, then explicitly confirm it. Inspect the new exact quote. Re-match or re-screen; workflow orchestration should gain evidence, but denied Kubernetes experience must not count as positive evidence. The exact matching classifications remain model-dependent. Download the Career Passport and import it into a fresh workspace to demonstrate source reuse without carrying over approval status.
+**3. Discover rather than invent.** In step 2 use **Sample description** (data analyst) or paste the AI-infrastructure sample JD and **Use this description**. In **How you match**, open a missing requirement such as workflow orchestration, choose the Contoso internship and answer `I used Temporal to support asynchronous document processing workflows. I did not use Kubernetes.` Confirm the card that appears at the top. Workflow orchestration should gain evidence; Kubernetes must not count as positive evidence.
 
-Optional: generate an application answer or interview plan for the selected role, then practice a question. Use the trace panel to inspect model calls and tokens.
+Use **Under the hood** to inspect model calls and tokens per agent.
 
 ## Architecture and concepts
 
 | Concept | Group | Implementation |
 |---|---|---|
-| Inbox / background agents | Multi-Agent | `app.py`, `hunter.py`, `index.html`: background Hunt, session-scoped inbox, polling, cooperative cancellation |
+| Inbox / background agents | Multi-Agent | `app.py`, `hunter.py`, `index.html`: background Hunt, session-scoped inbox (matches, questions, drafts), polling, cooperative cancellation |
 | Parallel fan-out | Multi-Agent | `jobs.py` parallel boards; `hunter.py` parallel screening (four workers) |
 | Agent-as-tool-call | Multi-Agent | Hunter invokes screening and application preparation sub-workflows |
-| Generator/Critic | Multi-Agent | `agents.py:run_verified`, `career.py:material`, rule-first independent review, bounded retries |
+| Generator/Critic | Multi-Agent | `agents.py:run_verified`, `documents.py` (full resume and cover letter), rule-first independent review, bounded retries |
 | Structured output | Tools and Harnesses | `schemas.py`, `career.py`, `agents.py:Model.call` |
-| Guardrails | Tools and Harnesses | `checks.py`, `eligibility.py`, `hunter.py`, `app.py`: sources, negation, constraints, tool budgets, draft authorization, export checks |
+| Guardrails | Tools and Harnesses | `checks.py`, `eligibility.py`, `location.py`, `hunter.py`, `app.py`: sources, negation, constraints, tool budgets, draft authorization, export checks |
 | Human-in-the-loop approval | Tools and Harnesses | explicit fact confirmation, per-claim review, edits re-audited, server export gates |
 | Offline evaluation | Evaluation | `evals/run.py`, `career_eval.py`, `agent_eval.py`, `discovery_eval.py` |
 | Empirical pass@1 / observed pass@k / observed pass^k | Evaluation | repeated live trajectories in two fictional markets |
 | Optional Langfuse tracing | Observability | `agents.py`, `scripts/check_tracing.py`; count as operational only after checking real dashboard traces |
 
-This release uses session state, not durable automatic memory. Career Passport is user-managed source portability. Scout is primarily a programmatic connector layer, not an independent LLM agent. Ranking is computed from model-generated matches using deterministic code; match judgments can still be wrong.
+This release uses session state, not durable automatic memory. Scout is primarily a programmatic connector layer, not an independent LLM agent. Ranking is computed from model-generated matches using deterministic code; match judgments can still be wrong.
 
 ## Data and model services
 
@@ -122,4 +123,4 @@ Instance-based CPU and minimum instances may incur idle costs. Keep deployment a
 
 ## Course submission
 
-Write your own `DESIGN.md` without AI, as required by the course. No submission design document is included. The README and upgrade notes are technical reference materials, not text to copy into that assignment. Preserve your own `.git`, `.env`, design document, historical evaluations and submission metadata when merging the upgrade.
+`DESIGN.md` is written by the author without AI, as the course requires. This README is technical documentation; none of its text is copied into the design document. `submission.json` holds the deployed URL and the author's UNI.

@@ -46,11 +46,12 @@ def test_location_and_url_boundaries():
     assert parse_job_url('https://boards.greenhouse.io/embed/job_app?for=acme&token=123')==('greenhouse','acme','123')
 
 def test_company_and_location_cannot_be_relaxed():
-    h,m,_=hunt_for(); assert h.t_search_jobs(['outsider'],[], 'Boston')['error']
-    x=h.t_search_jobs(['northwind'],[], 'San Francisco')
-    assert {b['company'] for b in x['boards']}==set(m['request']['companies'])
+    h,m,_=hunt_for(); x=h.t_search_jobs(['outsider'],[], 'San Francisco')
+    assert {b['company'] for b in x['boards']}==set(m['request']['companies'])  # the model cannot swap in other employers
+    assert 'already run' in h.t_search_jobs(['northwind'],[], 'Boston')['error']    # identical search is not repeated
+    assert h.search_calls==1
     assert not set(m['labels']['must_exclude'])&set(h.postings)
-    assert h.search_params['location']=='New York'
+    assert h.search_params['where']['value']=='New York'  # the model's 'San Francisco' was ignored
 
 def test_conflict_non_top_and_snippet_draft_denied():
     h,m,p=hunt_for('market_b');h.t_search_jobs(['northwind'],['analytics'],'')

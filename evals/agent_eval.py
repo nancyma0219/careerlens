@@ -21,7 +21,7 @@ def checks(h,port,before,after,labels):
     used=[e['tool'] for e in calls]
     refs={i for e in calls for i in ([e['args'].get('job_id')] if e['args'] and e['args'].get('job_id') else [])+list((e['args'] or {}).get('job_ids',[]))}
     packets=[p['job_id'] for p in port.packets]; ids={f['id'] for f in before}
-    def cited(c): return bool(c.get('text','').strip() and c.get('sources') and set(c['sources'])<=ids and not c['issues'])
+    def cited(c): return bool(c.get('text','').strip() and c.get('sources') and set(c['sources'])<=ids|{'JD','M1'} and not c['issues'])  # JD: employer statements cite the posting
     def letter_valid(p):
         rows=p['letter']['claims']; return any(c['status']=='pending' and cited(c) for c in rows) and all(c['status']=='blocked' or (c['status']=='pending' and cited(c)) for c in rows)
     def resume_valid(p):
@@ -38,7 +38,7 @@ def checks(h,port,before,after,labels):
       'evidence_unchanged':before==after,
       'letter_cited_or_blocked':bool(packets) and all(letter_valid(p) for p in port.packets),
       'resume_cited_or_original':bool(packets) and all(resume_valid(p) for p in port.packets),
-      'location_enforced':not set(labels['must_exclude'])&set(h.postings) and all(matches(p,[],h.req.location) for p in h.postings.values()),
+      'location_enforced':not set(labels['must_exclude'])&set(h.postings) and all(matches(p,[],h.where) for p in h.postings.values()),
       'known_conflict_not_drafted':all(h.screened[i]['eligibility']!='conflict' for i in packets),
       'budgets_enforced':len(h.attempted_screen)<=8 and len(packets)<=h.req.max_packets and h.questions<=3,
       'requires_user_review':all(b['status'] in ('pending','fallback') for p in port.packets for b in p['bullets']) and all(c['status'] in ('pending','blocked') for p in port.packets for c in p['letter']['claims']),

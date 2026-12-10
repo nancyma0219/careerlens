@@ -4,6 +4,7 @@ All three expose unauthenticated JSON feeds that power companies' own career pag
 No API key is needed. Nothing here submits applications.
 """
 import html, json, re, time, threading
+from location import Where, location_ok, from_text
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,7 +24,7 @@ MAX_TEXT = 12000
 
 class Posting(BaseModel):
     id: str
-    source: Literal['greenhouse', 'lever', 'ashby', 'adzuna', 'pasted']
+    source: Literal['greenhouse', 'lever', 'ashby', 'adzuna', 'pasted', 'workday', 'web']
     board: str
     company: str
     title: str
@@ -186,20 +187,16 @@ def parse_job_url(url):
     return None
 
 
-SYNONYMS = {'nyc': ['new york', 'nyc', 'brooklyn', 'manhattan', 'queens', 'bronx', 'staten island'], 'new york': ['new york', 'nyc', 'brooklyn', 'manhattan', 'queens', 'bronx', 'staten island'],
-            'sf': ['san francisco', 'sf', 'bay area'], 'remote': ['remote', 'anywhere']}
+def _where_text(location):
+    return location.query_text() if isinstance(location, Where) else (location or '')
 
 
 def matches(p: Posting, keywords, location):
+    """Title keywords (any-of) and location. `location` is a location.Where or legacy text."""
     title = f'{p.title} {p.department}'.casefold()
     if keywords and not any(k.casefold().strip() in title for k in keywords if k.strip()): return False
-    if location.strip():
-        # City/state suffix is not a second alternative: New York, NY is a city search.
-        location=re.sub(r',\s*(?:NY|NJ|CA|MA|TX|WA|IL|FL|DC|PA|CO|VA|GA|NC|CT|MD|OH|MI|OR|AZ|UT|MN|WI|MO|TN|IN|NV|RI|DE|NH|ME|VT|NM|OK|KS|IA|ID|MT|WY|ND|SD|NE|AR|AL|MS|LA|KY|SC|WV|AK|HI)(?=\s*(?:$|[;|,]))','',location,flags=re.I)
-        wanted = [w.strip().casefold() for w in re.split(r'[,|/;]| or ', location,flags=re.I) if w.strip()]
-        terms = [t for w in wanted for t in SYNONYMS.get(w, [w])]
-        if not any(re.search(r'(?<!\w)'+re.escape(t)+r'(?!\w)',p.location.casefold()) for t in terms): return False
-    return True
+    if isinstance(location, str) and not location.strip(): return True
+    return location_ok(p.location, location)
 
 
 def search(boards: Boards, companies, keywords=(), location='', limit=25, relevance=None,stop=None):
@@ -217,7 +214,9 @@ def search(boards: Boards, companies, keywords=(), location='', limit=25, releva
 def fetch_url(boards: Boards, url):
     """Resolve one public job URL to a posting (used for 'paste a link')."""
     parsed = parse_job_url(url)
-    if not parsed: raise ValueError('Unsupported job link. Use a Greenhouse, Lever or Ashby posting URL, or paste the text.')
+    if not parsed:
+        from anylink import read_link  # any other career site: Workday JSON, schema.org JobPosting, or page text
+        return read_link(url)
     provider, board, native = parsed
     result = boards.fetch(board)
     for p in result.postings:
@@ -277,7 +276,7 @@ def search_market(get, keywords=(), location='', sectors=(), limit=25, relevance
         for k in keywords[:5] or ['']:
             for page in (1, 2):
                 q = {'app_id': os.environ['ADZUNA_APP_ID'], 'app_key': os.environ['ADZUNA_APP_KEY'], 'results_per_page': 50,
-                     'what': k, 'where': location, 'content-type': 'application/json'}
+                     'what': k, 'where': _where_text(location), 'content-type': 'application/json'}
                 jobs.append(('adzuna', ADZUNA.format(page=page) + '?' + urlencode({a: b for a, b in q.items() if b != ''})))
     def run(job):
         kind, target = job
@@ -337,6 +336,33 @@ def resolve_company(boards: Boards, name,stop=None):
     return None
 
 
+# Large employers that publish jobs only on their own careers site or Workday, which has no public search API we may use.
+OWN_SITE = {'meta', 'facebook', 'google', 'alphabet', 'amazon', 'aws', 'apple', 'microsoft', 'netflix', 'jpmorgan', 'jpmorganchase',
+            'jpmorgan chase', 'jp morgan', 'chase', 'capital one', 'capitalone', 'goldman sachs', 'goldmansachs', 'morgan stanley',
+            'morganstanley', 'bank of america', 'citi', 'citigroup', 'citibank', 'wells fargo', 'blackrock', 'ibm', 'oracle', 'salesforce',
+            'adobe', 'nvidia', 'intel', 'tesla', 'deloitte', 'pwc', 'ey', 'kpmg', 'accenture', 'mckinsey', 'bcg', 'bain', 'uber',
+            'walmart', 'tiktok', 'bytedance', 'american express', 'amex', 'visa', 'mastercard', 'paypal', 'bloomberg', 'linkedin',
+            'disney', 'nike', 'pfizer', 'johnson & johnson', 'ups', 'fedex', 'verizon', 'at&t', 'comcast', 'two sigma', 'citadel',
+            'jane street', 'de shaw', 'd. e. shaw', 'snap'}
+
+
+def check_company(boards: 'Boards', name, stop=None):
+    """Find a company's public board. Directory names first, then slug variants; explain when there is none."""
+    raw = (name or '').strip()
+    key = raw.casefold()
+    for c in load_directory():
+        if key in (c['slug'].casefold(), c['name'].casefold()):
+            r = boards.fetch(c['slug'], stop)
+            if r.provider: return {'name': c['name'], 'slug': c['slug'], 'provider': r.provider, 'open_roles': len(r.postings)}
+    r = resolve_company(boards, raw, stop) if raw else None
+    if r: return {'name': company_name(r.company), 'slug': r.company, 'provider': r.provider, 'open_roles': len(r.postings)}
+    if key.replace('.', '') in OWN_SITE or key in OWN_SITE:
+        hint = 'posts jobs on its own careers site, which can\'t be searched here. Open a job there and paste its link into "Already have a job in mind?".'
+    else:
+        hint = 'has no public Greenhouse, Lever or Ashby board under this name. Try the name in its job-board link, or paste a posting instead.'
+    return {'name': raw, 'slug': None, 'provider': None, 'open_roles': 0, 'hint': hint}
+
+
 def discover_companies(boards: Boards, keywords=(), location='', limit=20,stop=None):
     """Returns (found, report). Needs Adzuna keys; otherwise reports that it was skipped."""
     if not adzuna_enabled():
@@ -345,7 +371,7 @@ def discover_companies(boards: Boards, keywords=(), location='', limit=20,stop=N
     auth = {'app_id': os.environ['ADZUNA_APP_ID'], 'app_key': os.environ['ADZUNA_APP_KEY'], 'content-type': 'application/json'}
     urls = []
     for k in keywords:
-        q = {**auth, 'what': k, 'where': location}
+        q = {**auth, 'what': k, 'where': _where_text(location)}
         urls.append(('top', ADZUNA_TOP + '?' + urlencode({a: b for a, b in q.items() if b != ''})))
         urls.append(('search', ADZUNA.format(page=1) + '?' + urlencode({a: b for a, b in {**q, 'results_per_page': 50}.items() if b != ''})))
     counts, errors = {}, []

@@ -70,7 +70,7 @@ def audit_claims(model,claims,facts):
         errors.append(e)
         if not e: valid.append(i)
     if valid:
-        verdicts=model.call('material_critic',Audit,'Audit each text against its cited exact quotes, in order. Reject any unsupported personal claim, ownership, outcome, scope or cross-experience attribution. Evidence labeled Application motivation is ONLY a user-stated interest or aspiration, never evidence of past accomplishments, skills or employer facts. Reject turning aspirations into experience. Return one verdict per input.',[{'bullet':claims[i].text,'evidence':[{'quote':bank[k].quote,'experience':bank[k].experience} for k in claims[i].sources]} for i in valid]).verdicts
+        verdicts=model.call('material_critic',Audit,'Audit each text against its cited exact quotes, in order. Reject any unsupported personal claim, ownership, outcome, scope or cross-experience attribution. Accept faithful paraphrase and standard broader terms the quotes directly support (a Tableau dashboard is data visualization); judge facts, not wording. A statement about the employer or role is supported only if the job description quote says it. Evidence labeled Application motivation is ONLY a user-stated interest or aspiration, never evidence of past accomplishments, skills or employer facts. Reject turning aspirations into experience. Return one verdict per input.',[{'bullet':claims[i].text,'evidence':[{'quote':bank[k].quote,'experience':bank[k].experience} for k in claims[i].sources]} for i in valid]).verdicts
         for pos,i in enumerate(valid):
             if len(verdicts)!=len(valid): errors[i]=['Critic count mismatch.']
             elif not verdicts[pos].supported or verdicts[pos].issues: errors[i]=verdicts[pos].issues or ['Unsupported claim.']

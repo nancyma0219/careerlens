@@ -1,3 +1,4 @@
+import re
 import os, json, time, threading, contextlib
 from schemas import *
 from checks import check, skills, positive_skills
@@ -114,10 +115,10 @@ def extract(model, resume, supplement):
     facts=[]
     for origin,text in [('resume',resume),('supplement',supplement)]:
         if not text.strip(): continue
-        result=model.call('extract_'+origin,Extraction,'Extract individual experience bullets as exact contiguous verbatim quotes, without the bullet marker. Do not extract names, contact info or headings. DO extract each education entry (degree, field, school, expected or completed graduation date, if present) as its own exact quote with the experience label "Education". Assign a consistent experience label using the document heading for everything else. No invented facts. For supplementary material reuse corresponding existing experience labels when supported.',{'document':text,'existing_experiences':list(dict.fromkeys(f.experience for f in facts))})
+        result=model.call('extract_'+origin,Extraction,'Extract every line in which the candidate states something they did, built, studied or know, each as an exact contiguous verbatim quote without the bullet marker. For each quote set experience to the heading line of the entry it belongs to, copied verbatim (for example "Data Analyst Intern — Northwind Health, New York, NY (Jun 2025 – Aug 2025)"), and section to the document section it sits in: Experience, Projects, Education, Skills or Other. Education: extract each degree line and each line under it (coursework, honors) with the school/degree heading as experience. Skills: extract each skills line as one quote with experience "Skills". Do not extract the name, contact details, section titles or the entry heading lines themselves. No invented facts. For supplementary material reuse corresponding existing experience labels when supported',{'document':text,'existing_experiences':list(dict.fromkeys(f.experience for f in facts))})
         for f in result.facts:
-            if f.quote.strip() and f.quote in text and not any(x.quote==f.quote and x.experience==f.experience for x in facts):
-                facts.append(Fact(quote=f.quote,experience=f.experience,skills=sorted(positive_skills(f.quote)),id=f'F{len(facts)+1}',origin=origin))
+            if f.quote.strip() and f.quote in text and len(re.findall(r'[^\W\d_]{3,}',f.quote))>=2 and not any(x.quote==f.quote and x.experience==f.experience for x in facts):
+                facts.append(Fact(quote=f.quote,experience=f.experience,section=f.section,skills=sorted(positive_skills(f.quote)),id=f'F{len(facts)+1}',origin=origin))
     if not any(f.origin=='resume' for f in facts): raise ValueError('No grounded resume experience items extracted. Try plain text with headings and bullets.')
     return facts
 
@@ -180,7 +181,7 @@ def _req_view(requirements):
     return rows
 
 def generate(model,facts,jd,feedback=None,targets=None,requirements=None):
-    return model.call('generate',Draft,'Tailor each target resume bullet to this job. Use the matched job requirements: when a bullet is evidence for a requirement (its fact id is in that requirement\'s sources), rewrite it so the requirement-relevant skill, method or outcome comes first and use the job\'s wording for it only when the cited quotes support that wording (a Tableau dashboard can be called data visualization). You may fold in details from other facts of the SAME experience and must cite them. Never add skills, tools, numbers, ownership, scope or outcomes that the cited quotes do not state; never use JD-only skills; no keyword stuffing. Keep it one concise, natural resume bullet (no appended keyword phrases) starting with a past-tense verb that is faithful to the quote (contributed stays contributed). Example: quote "Built a dashboard in Tableau to summarize survey responses." for a requirement "data visualization" -> "Built a Tableau data visualization dashboard summarizing survey responses." Example: quote "Evaluated translation quality on 200 documents using SQL and Python." for a requirement "data quality analysis" -> "Analyzed translation data quality across 200 documents using SQL and Python." Produce at most one bullet per target original_id and cite that original. For each bullet give reason: one short sentence naming the requirement it now targets, or "Already aligned" / "Not central to this role" when you keep the original wording unchanged. Address any critic feedback.',{'facts':dump(facts),'jd':jd,'requirements':_req_view(requirements),'targets':targets or [f.id for f in facts if f.origin=='resume' and not is_education(f)],'feedback':feedback or []}).bullets
+    return model.call('generate',Draft,'Tailor each target resume bullet to this job. Use the matched job requirements: when a bullet is evidence for a requirement (its fact id is in that requirement\'s sources), rewrite it so the requirement-relevant skill, method or outcome comes first and use the job\'s wording for it only when the cited quotes support that wording (a Tableau dashboard can be called data visualization). You may fold in details from other facts of the SAME experience and must cite them. Never add skills, tools, numbers, ownership, scope or outcomes that the cited quotes do not state; never use JD-only skills; no keyword stuffing. Keep it one concise, natural resume bullet (no appended keyword phrases) starting with a past-tense verb that is faithful to the quote (contributed stays contributed). Example: quote "Built a dashboard in Tableau to summarize survey responses." for a requirement "data visualization" -> "Built a Tableau data visualization dashboard summarizing survey responses." Example: quote "Evaluated translation quality on 200 documents using SQL and Python." for a requirement "data quality analysis" -> "Analyzed translation data quality across 200 documents using SQL and Python." Produce at most one bullet per target original_id and cite that original. For each bullet give reason: one short sentence naming the requirement it now targets, or "Already aligned" / "Not central to this role" when you keep the original wording unchanged. Address any critic feedback.',{'facts':dump(facts),'jd':jd,'requirements':_req_view(requirements),'targets':targets or [f.id for f in facts if is_rewritable(f)],'feedback':feedback or []}).bullets
 
 def audit(model,bullets,facts):
     results=[check(b,facts) for b in bullets]; valid=[i for i,x in enumerate(results) if not x]
@@ -194,11 +195,15 @@ def audit(model,bullets,facts):
                 if not v.supported or v.issues: results[i]=v.issues or ['Semantic support not established.']
     return results
 
-def is_education(f): return f.experience.strip().casefold().startswith('education')
+def is_education(f): return getattr(f,'section','')=='Education' or f.experience.strip().casefold().startswith('education')
+
+def is_rewritable(f):
+    """Resume bullets that may be tailored: experience and project lines, not education or skills lists."""
+    return f.origin=='resume' and not is_education(f) and getattr(f,'section','Experience') not in ('Skills','Education')
 
 def run_verified(model,facts,jd,requirements=None):
     # Education lines are evidence (degree, field, dates) but are not rewritten.
-    originals={f.id:f for f in facts if f.origin=='resume' and not is_education(f)}; pending=list(originals); accepted={}; history=[]; feedback=[]
+    originals={f.id:f for f in facts if is_rewritable(f)}; pending=list(originals); accepted={}; history=[]; feedback=[]
     for attempt in range(1,3):
         if not pending: break
         raw=generate(model,facts,jd,feedback,pending,requirements); seen=set(); candidates=[]

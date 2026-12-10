@@ -3,8 +3,9 @@ from typing import Literal
 
 class FactDraft(BaseModel):
     quote: str
-    experience: str
+    experience: str  # the entry's heading line as written (role, organization, dates)
     skills: list[str] = Field(default_factory=list)
+    section: Literal['Experience','Projects','Education','Skills','Other'] = 'Experience'
 class Extraction(BaseModel):
     facts: list[FactDraft]
 class Fact(FactDraft):

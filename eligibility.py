@@ -4,10 +4,11 @@ from pydantic import BaseModel, Field
 from typing import Literal
 
 class Preferences(BaseModel):
-    stage: Literal['any','early_career','internship','full_time'] = 'any'
+    stage: Literal['any','early_career','internship','full_time','new_grad'] = 'any'
     years: float | None = Field(default=None, ge=0, le=60)
     sponsorship: Literal['unknown','needed','not_needed'] = 'unknown'
 
+STAGE_NAME = {'early_career': 'entry-level', 'internship': 'internship', 'new_grad': 'entry-level full-time', 'full_time': 'full-time', 'any': ''}
 SENIOR = re.compile(r'\b(?:senior|sr\.?|staff|principal|director|head of|vice president|vp|manager|lead)\b', re.I)
 YEARS = re.compile(r"\b(?:at least\s+|minimum(?:\s+of)?\s+)?(\d{1,2})(?:\s*(?:[-–]|to)\s*\d{1,2})?\s*\+?\s*years?'?[^.;\n]{0,80}?\b(?:experience|role|roles|position|positions)\b", re.I)
 # Wording that makes a years requirement negotiable rather than a hard minimum.
@@ -19,10 +20,12 @@ def assess(posting, pref):
     title, text = posting.title, posting.text
     blocked, review = [], []
     internship = bool(re.search(r'\b(?:intern|internship|co-op)\b',title,re.I))
-    if pref.stage in ('early_career','internship') and SENIOR.search(title): blocked.append('Title conflicts with selected career stage: '+title)
+    entry = pref.stage in ('early_career','internship','new_grad')  # entry level: senior titles and 3+ years conflict
+    full = pref.stage in ('full_time','new_grad')
+    if entry and SENIOR.search(title): blocked.append('Title conflicts with selected career stage: '+title)
     if pref.stage=='internship' and not internship: blocked.append('Title does not indicate an internship/co-op.')
-    if pref.stage=='full_time' and internship: blocked.append('Internship title conflicts with selected full-time search.')
-    if pref.stage=='full_time' and not internship: review.append('Confirm employment type from the posting; title alone is insufficient.')
+    if full and internship: blocked.append('Internship title conflicts with selected full-time search.')
+    if full and not internship: review.append('Confirm employment type from the posting; title alone is insufficient.')
     preferred_section=False
     for line in text.splitlines():
         if re.match(r'\s*(?:preferred|nice to have|bonus|desired)\b',line,re.I): preferred_section=True
@@ -33,9 +36,9 @@ def assess(posting, pref):
             n=int(m.group(1))
             # An isolated phrase is not proof of a hard minimum (sections may be preferred).
             hard=not SOFT.search(line) and not re.search(r'\bago\b',m.group(0),re.I)
-            if pref.stage in ('early_career','internship') and n>=3 and hard:
+            if entry and n>=3 and hard:
                 # Several years of experience is incompatible with an early-career or internship search.
-                blocked.append(f'Experience requirement ({m.group(0)}) conflicts with the selected {pref.stage.replace("_"," ")} stage.')
+                blocked.append(f'Experience requirement ({m.group(0)}) conflicts with the selected {STAGE_NAME[pref.stage]} search.')
             elif pref.years is None: review.append(f'Confirm experience requirement: {m.group(0)}')
             elif pref.years<n:
                 note=f'Experience gap: {m.group(0)}; you reported {pref.years:g} years. Confirm whether equivalent experience counts.'

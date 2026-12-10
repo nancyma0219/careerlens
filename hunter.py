@@ -10,9 +10,11 @@ import json, secrets, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor
 from pydantic import BaseModel, Field
 from agents import dump, match, rematch, run_verified
+from documents import build_resume, build_letter, letter_claims
 from career import score, material, MaterialRequest
 from jobs import Boards, Posting, load_directory, search, search_market, discover_companies, adzuna_enabled, resolve_company
 from typing import Literal
+from location import Where, from_text
 from eligibility import Preferences, assess, rank_key
 import copy
 from jobs import matches, slug
@@ -33,7 +35,8 @@ class HuntRequest(BaseModel):
     mode: Literal['auto', 'companies', 'market'] = 'auto'
     companies: list[str] = Field(default_factory=list, max_length=12)
     keywords: list[str] = Field(default_factory=list, max_length=8)
-    location: str = Field(default='', max_length=120)
+    location: str = Field(default='', max_length=120)  # legacy free text; `where` wins when given
+    where: Where | None = None
     demo_market: bool = False
     preferences: Preferences = Field(default_factory=Preferences)
     max_packets: int = Field(default=1, ge=0, le=3)
@@ -148,8 +151,10 @@ class Hunt:
         self.status = 'running'; self.events = []; self.postings: dict[str, Posting] = {}; self.screened = {}
         self.packets = 0; self.questions = 0; self.summary = ''; self.error = ''
         self.started = time.time(); self.finished = None; self.search_params = {}
+        self.where = req.where or from_text(req.location)
+        self.resume_text = ''  # set by the app; used for the resume header and the letter signature  # the candidate's location choice is authoritative
         self.cancel = threading.Event(); self.explicit_finish = False; self.search_succeeded = False
-        self.attempted_screen = set(); self.prepared_ids = set(); self.deadline = time.monotonic()+220; self.screen_errors = {}; self.search_errors = []; self.manual_lock=threading.RLock(); self.settled=False; self.tool_count=0; self.search_calls=0; self.market_calls=0; self.discovery_calls=0; self.board_calls=0
+        self.attempted_screen = set(); self.prepared_ids = set(); self.deadline = time.monotonic()+220; self.screen_errors = {}; self.search_errors = []; self.manual_lock=threading.RLock(); self.settled=False; self.tool_count=0; self.search_calls=0; self.searched={}; self.market_calls=0; self.discovery_calls=0; self.board_calls=0
 
     # -- bookkeeping -------------------------------------------------------
     def log(self, agent, kind, summary, tool=None, args=None):
@@ -178,33 +183,37 @@ class Hunt:
         if self.search_calls>=MAX_SEARCH_CALLS: return {'error':'Search budget exhausted; screen the retrieved roles.'}
         if not companies: return {'error': 'Name at least one company slug.'}
         if self.req.mode == 'companies':
-            allowed = {slug(c) for c in self.req.companies}
-            outside = [c for c in companies if slug(c) not in allowed]
-            if outside: return {'error': f'Only the companies the candidate listed may be searched: {sorted(allowed)}. Not allowed: {outside}'}
-            companies=self.req.companies
-        self.search_calls+=1
-        location = self.req.location or location
+            companies = self.req.companies  # the candidate's list is authoritative; the model cannot add or rename employers
+        location = self.where
         title_keywords = list(dict.fromkeys([*self.req.keywords, *(title_keywords or [])]))[:12]
+        key = (tuple(sorted({slug(c) for c in companies})), tuple(sorted(k.casefold() for k in title_keywords)))
+        if key in self.searched:
+            return {'error': f'This exact search was already run ({self.searched[key]} matches). Do not repeat it: screen what you have, '
+                             'try different job titles, or finish and explain what the candidate could broaden.'}
+        self.search_calls+=1
         found, report, total = search(self.boards, companies, title_keywords, location, limit=100, relevance=self.relevance,stop=self.stopped)
         self.search_succeeded |= any(r['provider'] for r in report)
         self.search_errors.extend(r['company'] for r in report if not r['provider'])
         found = found[:25]
         for p in found: self.postings[p.id] = p
-        self.search_params = {'companies': [r['company'] for r in report if r['provider']], 'keywords': list(title_keywords or []), 'location': location or ''}
-        self.log('scout', 'result', f'{total} matching roles across {sum(1 for r in report if r["provider"])}/{len(report)} boards' +
-                 (f' (showing {len(found)})' if total > len(found) else ''))
+        self.searched[key] = total
+        self.search_params = {'companies': [r['company'] for r in report if r['provider']], 'keywords': list(title_keywords or []), 'where': self.where.model_dump()}
+        ok = [r['company'] for r in report if r['provider']]
+        names = ', '.join(ok[:6]) + (f' and {len(ok) - 6} more' if len(ok) > 6 else '')
+        self.log('scout', 'result', f'Checked {len(report)} company job board{"s" if len(report) != 1 else ""} ({names or "none reachable"}): '
+                 f'{total} role{"s" if total != 1 else ""} match your titles and location' + (f' (looking at the top {len(found)})' if total > len(found) else ''))
         return {'total_matches': total, 'postings': [p.brief() for p in found], 'boards': report}
 
     def t_search_market(self, title_keywords=(), location='', sectors=()):
         if self.market_calls>=1: return {'error':'Broad board sweep already performed; use retrieved postings or a narrow company search.'}
         self.market_calls+=1
-        location = self.req.location or location
+        location = self.where
         title_keywords = list(dict.fromkeys([*self.req.keywords, *(title_keywords or [])]))[:12]
         found, report, total = search_market(self.market_get, title_keywords, location, sectors or [], relevance=self.relevance,stop=self.stopped)
         self.search_succeeded |= bool(report[0].get('boards_answered',0) or report[1].get('successful_requests',0))
         if report[0]['boards_answered']<report[0]['boards_searched']: self.search_errors.append('Some directory boards unavailable')
         for p in found: self.postings[p.id] = p
-        self.search_params = {'mode': 'market', 'keywords': list(title_keywords or []), 'location': location or '', 'sectors': list(sectors or [])}
+        self.search_params = {'mode': 'market', 'keywords': list(title_keywords or []), 'where': self.where.model_dump(), 'sectors': list(sectors or [])}
         b = report[0]
         self.log('scout', 'result', f"{total} matching roles: swept {b['boards_searched']} company boards ({b['roles_scanned']} open roles)" +
                  ('' if report[1].get('skipped') else f" + Adzuna ({report[1]['matches']} matches)") + (f' (showing {len(found)})' if total > len(found) else ''))
@@ -226,7 +235,7 @@ class Hunt:
     def t_discover_companies(self, title_keywords=(), location=''):
         if self.discovery_calls>=1: return {'error':'Aggregator discovery budget used.'}
         self.discovery_calls+=1
-        found, report = discover_companies(self.boards, title_keywords or [], self.req.location or location or '',stop=self.stopped)
+        found, report = discover_companies(self.boards, title_keywords or [], self.where,stop=self.stopped)
         self.discovered = {f['slug'] for f in found} | getattr(self, 'discovered', set())
         self.log('scout', 'result', f"Discovered {len(found)} hiring employers with public boards (out of {report.get('employers_seen', 0)} seen on Adzuna)"
                  if 'skipped' not in report else report['skipped'])
@@ -301,16 +310,21 @@ class Hunt:
             if not eligible or job_id!=eligible[0]['job_id']: return {'error':'Prepare the highest-ranked remaining eligible job first.'}
         self.log('generator/critic', 'tool', f'Tailoring resume for {p.company} · {p.title} (generator → rules → critic, ≤2 rounds)')
         with labelled(self.model, 'generator/critic'), self.model_scope(manual):
-            bullets, history = run_verified(self.model, self.facts, p.text, r.get('requirements'))
+            resume_doc = build_resume(self.model, self.facts, self.resume_text, p.text, r.get('requirements'), p.brief())
             if not manual and self.stopped(): return {'error':'Hunt stopped before packet completed.'}
-            self.log('generator/critic', 'tool', 'Drafting cover-letter body with per-sentence evidence')
-            letter = material(self.model, self.facts, p.text, MaterialRequest(kind='cover_letter'))
+            self.log('generator/critic', 'tool', 'Writing a complete cover letter; every factual sentence is checked against evidence')
+            letter_doc = build_letter(self.model, self.facts, self.resume_text, p.text, r.get('requirements'), p.brief())
+        bullets = [{'original_id': b['fact_id'], 'original': b['original'], 'experience': e['heading'], 'text': b['text'], 'sources': b['sources'],
+                    'status': 'pending' if b['changed'] else 'fallback', 'reason': b['reason']} for e in resume_doc['entries'] for b in e['bullets']]
+        history = resume_doc['history']
+        letter = {'claims': letter_claims(letter_doc), 'history': letter_doc['history']}
         if not manual and self.stopped(): return {'error':'Hunt stopped before publishing packet.'}
         self.packets += 1
         self.prepared_ids.add(job_id)
         verified = sum(b['status'] == 'pending' for b in bullets)
         blocked = sum(1 for h in history if h['issues'])
-        self.session.add_packet(self.id, p, r, bullets, history, letter, len(self.facts))
+        try: self.session.add_packet(self.id, p, r, bullets, history, letter, len(self.facts), docs={'resume': resume_doc, 'letter': letter_doc})
+        except TypeError: self.session.add_packet(self.id, p, r, bullets, history, letter, len(self.facts))  # minimal ports (evals)
         return {'packet_ready': True, 'bullets_verified': verified, 'bullets_kept_original': len(bullets) - verified,
                 'critic_rejections': blocked, 'letter_sentences_blocked': sum(1 for c in letter['claims'] if c['issues'])}
 
@@ -334,7 +348,7 @@ class Hunt:
 
     def _loop(self):
         req = self.req
-        user = {'goal': req.goal, 'mode': req.mode, 'companies': req.companies, 'title_keywords': req.keywords, 'location': req.location,
+        user = {'goal': req.goal, 'mode': req.mode, 'companies': req.companies, 'title_keywords': req.keywords, 'location': self.where.describe(),
                 'evidence_profile': evidence_profile(self.facts), 'application_budget': req.max_packets, 'preferences': req.preferences.model_dump()}
         system = SYSTEM.replace('{max_packets}', str(req.max_packets)).replace('{search_steps}', SEARCH_STEPS[req.mode])
         tools = tools_for(req.mode)
@@ -383,6 +397,10 @@ class Hunt:
 
     def fallback_summary(self):
         v = self.view()
-        if not v['ranked']: return f'Found {len(self.postings)} postings; screened none. Status: {self.status}.'
+        if not v['ranked']: return f'Found {len(self.postings)} postings but none could be compared with your evidence ({self.status}). Try broader job titles or locations.'
         best = v['ranked'][0]
-        return f"Screened {len(v['ranked'])} of {v['found']} retrieved postings; prepared {self.packets} draft packet(s), queued {self.questions} question(s). Top screened result: {best['company']} · {best['title']} ({round((best['coverage'] or 0) * 100)}% evidence coverage; {best.get('eligibility','unknown').replace('_',' ')}). Not an eligibility guarantee."
+        fit = {'no_known_conflict': 'no conflicts with your filters', 'review': 'a few things to check', 'conflict': 'conflicts with your filters'}.get(best.get('eligibility'), 'filters not checked')
+        drafted = f"Drafted {self.packets} application{'s' if self.packets != 1 else ''} for you to review." if self.packets else 'No applications were drafted.'
+        asked = f" {self.questions} optional question{'s' if self.questions != 1 else ''} for you." if self.questions else ''
+        return (f"Found {v['found']} postings and compared {len(v['ranked'])} with your evidence. Best match: {best['title']} at {best['company']} "
+                f"({round((best['coverage'] or 0) * 100)}% evidence fit, {fit}). {drafted}{asked}")
