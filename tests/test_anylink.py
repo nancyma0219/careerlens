@@ -40,3 +40,18 @@ def test_private_addresses_are_refused():
     from anylink import default_fetch
     for url in ['https://localhost/job', 'https://127.0.0.1/job', 'https://169.254.169.254/latest', 'https://metadata.google.internal/']:
         with pytest.raises(LinkError): default_fetch(url)
+
+
+def test_ports_schemes_and_blocked_sites_on_any_hop():
+    from anylink import _check_url
+    for url in ['https://example.com:8443/job', 'http://example.com/job', 'https://user:pw@example.com/job', 'https://www.linkedin.com/jobs/1']:
+        with pytest.raises(LinkError): _check_url(url)
+
+
+def test_link_reads_are_rate_limited():
+    import app as web
+    from fastapi import HTTPException
+    web.LINK_READS.clear()
+    for _ in range(12): web._limit_links('s1')
+    with pytest.raises(HTTPException): web._limit_links('s1')
+    web._limit_links('s2')  # other sessions unaffected

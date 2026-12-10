@@ -255,14 +255,16 @@ class Hunt:
     def stopped(self):
         return self.cancel.is_set() or time.monotonic() >= self.deadline
 
-    def screen_one(self, job_id, previous=None):
+    def screen_one(self, job_id, previous=None, previous_facts=None):
         """Parse and judge a posting. With `previous` (a re-screen), the requirement list is frozen and
         only the evidence is re-judged, so the before/after coverage is a like-for-like comparison."""
         if self.status=='running' and self.stopped(): raise RuntimeError('Hunt stopped')
         p = self.postings[job_id]
         with labelled(self.model, 'screener'), self.model_scope():
-            reqs = rematch(self.model, self.facts, p.text or p.title, previous) if previous else match(self.model, self.facts, p.text or p.title)
-        return {'job_id': job_id, 'requirements': dump(reqs), **score(reqs), **assess(p,self.req.preferences)}
+            seen = set((previous_facts or []))
+            reqs = (rematch(self.model, self.facts, p.text or p.title, previous, new_ids=[f.id for f in self.facts if f.id not in seen] if previous_facts is not None else [])
+                    if previous else match(self.model, self.facts, p.text or p.title))
+        return {'job_id': job_id, 'requirements': dump(reqs), **score(reqs), **assess(p,self.req.preferences), 'fact_ids': [f.id for f in self.facts]}
 
     def t_screen_jobs(self, job_ids):
         ids = [i for i in dict.fromkeys(job_ids) if i in self.postings and i not in self.attempted_screen]

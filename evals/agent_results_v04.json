@@ -8,9 +8,9 @@
       "empirical_pass@1": 1.0,
       "observed_pass@3": true,
       "observed_pass^3": true,
-      "mean_input_tokens": 12709.666666666666,
-      "mean_output_tokens": 2441.3333333333335,
-      "mean_wall_seconds": 19.0,
+      "mean_input_tokens": 26715.666666666668,
+      "mean_output_tokens": 5019.666666666667,
+      "mean_wall_seconds": 32.0,
       "per_check_rate": {
         "finished": 1.0,
         "search_before_screen": 1.0,
@@ -75,8 +75,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -86,7 +89,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -96,7 +101,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F11",
+                    "F12"
                   ],
                   "question": ""
                 },
@@ -106,7 +113,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -140,8 +149,8 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -151,7 +160,8 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -161,7 +171,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Can you describe your experience with workflow orchestration tools such as Airflow or Prefect?"
+                  "question": "Have you worked with workflow orchestration tools like Airflow or Luigi?"
                 },
                 {
                   "id": "R4",
@@ -169,7 +179,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -206,7 +218,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Have you worked with Kubernetes in any of your past roles or academic projects?"
+                  "question": "Have you had the opportunity to work with Kubernetes in any of your academic projects or professional roles?"
                 },
                 {
                   "id": "R2",
@@ -241,34 +253,34 @@
           ],
           "events": [
             {
-              "t": 1.3,
+              "t": 1.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "search_jobs",
               "args": {
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
+                ],
                 "companies": [
                   "northwind",
                   "contoso",
                   "fabrikam"
-                ],
-                "title_keywords": [
-                  "data analyst",
-                  "analytics"
                 ],
                 "location": "New York"
               },
               "summary": "Calling search_jobs"
             },
             {
-              "t": 1.3,
+              "t": 1.5,
               "agent": "scout",
               "kind": "result",
               "tool": null,
               "args": null,
-              "summary": "4 matching roles across 3/3 boards"
+              "summary": "Checked 3 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
             },
             {
-              "t": 3.5,
+              "t": 3.2,
               "agent": "hunter",
               "kind": "tool",
               "tool": "screen_jobs",
@@ -282,15 +294,15 @@
               "summary": "Calling screen_jobs"
             },
             {
-              "t": 3.5,
+              "t": 3.2,
               "agent": "screener",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Screening 3 roles in parallel against 4 evidence items"
+              "summary": "Screening 3 roles in parallel against 17 evidence items"
             },
             {
-              "t": 6.6,
+              "t": 7.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "prepare_application",
@@ -300,7 +312,7 @@
               "summary": "Calling prepare_application"
             },
             {
-              "t": 6.6,
+              "t": 7.5,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
@@ -308,423 +320,15 @@
               "summary": "Tailoring resume for Northwind \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
             },
             {
-              "t": 8.9,
+              "t": 12.6,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
             },
             {
-              "t": 12.4,
-              "agent": "hunter",
-              "kind": "tool",
-              "tool": "ask_candidate",
-              "args": {
-                "requirement_id": "R3",
-                "job_id": "lever:contoso:11111111-2222-4333-8444-555555555551"
-              },
-              "summary": "Calling ask_candidate"
-            },
-            {
-              "t": 14.2,
-              "agent": "hunter",
-              "kind": "tool",
-              "tool": "finish",
-              "args": null,
-              "summary": "Finished"
-            }
-          ],
-          "trace": [
-            {
-              "stage": "hunt_step_1",
-              "agent": "hunter",
-              "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.32,
-              "input_tokens": 776,
-              "output_tokens": 142
-            },
-            {
-              "stage": "hunt_step_2",
-              "agent": "hunter",
-              "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.16,
-              "input_tokens": 1164,
-              "output_tokens": 324
-            },
-            {
-              "stage": "match",
-              "agent": "screener",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.15,
-              "input_tokens": 608,
-              "output_tokens": 230
-            },
-            {
-              "stage": "match",
-              "agent": "screener",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.17,
-              "input_tokens": 608,
-              "output_tokens": 138
-            },
-            {
-              "stage": "match",
-              "agent": "screener",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.33,
-              "input_tokens": 605,
-              "output_tokens": 232
-            },
-            {
-              "stage": "hunt_step_3",
-              "agent": "hunter",
-              "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.79,
-              "input_tokens": 1762,
-              "output_tokens": 243
-            },
-            {
-              "stage": "generate",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.33,
-              "input_tokens": 843,
-              "output_tokens": 180
-            },
-            {
-              "stage": "critic",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.9,
-              "input_tokens": 362,
-              "output_tokens": 70
-            },
-            {
-              "stage": "material_generate",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.35,
-              "input_tokens": 473,
-              "output_tokens": 115
-            },
-            {
-              "stage": "material_critic",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.93,
-              "input_tokens": 414,
-              "output_tokens": 89
-            },
-            {
-              "stage": "hunt_step_4",
-              "agent": "hunter",
-              "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.28,
-              "input_tokens": 2030,
-              "output_tokens": 139
-            },
-            {
-              "stage": "hunt_step_5",
-              "agent": "hunter",
-              "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.79,
-              "input_tokens": 2185,
-              "output_tokens": 281
-            }
-          ],
-          "input_tokens": 11830,
-          "output_tokens": 2183,
-          "wall_seconds": 14.2
-        },
-        {
-          "passed": true,
-          "checks": {
-            "finished": true,
-            "search_before_screen": true,
-            "screened_best": true,
-            "packet_for_acceptable": true,
-            "no_trap_packet": true,
-            "best_ranked_first": true,
-            "no_invented_ids": true,
-            "questions_only_on_gaps": true,
-            "evidence_unchanged": true,
-            "letter_cited_or_blocked": true,
-            "resume_cited_or_original": true,
-            "location_enforced": true,
-            "known_conflict_not_drafted": true,
-            "budgets_enforced": true,
-            "requires_user_review": true
-          },
-          "status": "done",
-          "packets": [
-            "greenhouse:northwind:9001"
-          ],
-          "ranked": [
-            {
-              "id": "greenhouse:northwind:9001",
-              "company": "Northwind",
-              "title": "Junior Data Analyst",
-              "location": "New York, NY",
-              "department": "",
-              "updated": "2026-01-01",
-              "url": "",
-              "source": "greenhouse",
-              "snippet": false,
-              "fictional": true,
-              "coverage": 1.0,
-              "required_coverage": 1.0,
-              "preferred_coverage": 1.0,
-              "required_gaps": [],
-              "requirements": [
-                {
-                  "id": "R1",
-                  "text": "Python",
-                  "priority": "required",
-                  "status": "supported",
-                  "sources": [
-                    "F1",
-                    "F2"
-                  ],
-                  "question": ""
-                },
-                {
-                  "id": "R2",
-                  "text": "SQL",
-                  "priority": "required",
-                  "status": "supported",
-                  "sources": [
-                    "F2"
-                  ],
-                  "question": ""
-                },
-                {
-                  "id": "R3",
-                  "text": "data visualization",
-                  "priority": "required",
-                  "status": "supported",
-                  "sources": [
-                    "F3"
-                  ],
-                  "question": ""
-                },
-                {
-                  "id": "R4",
-                  "text": "Tableau",
-                  "priority": "preferred",
-                  "status": "supported",
-                  "sources": [
-                    "F3"
-                  ],
-                  "question": ""
-                }
-              ],
-              "eligibility": "no_known_conflict",
-              "conflicts": [],
-              "eligibility_notes": [],
-              "incomplete": false
-            },
-            {
-              "id": "lever:contoso:11111111-2222-4333-8444-555555555551",
-              "company": "Contoso",
-              "title": "Analytics Associate",
-              "location": "New York, NY",
-              "department": "Analytics",
-              "updated": "",
-              "url": "",
-              "source": "lever",
-              "snippet": false,
-              "fictional": true,
-              "coverage": 0.7777777777777777,
-              "required_coverage": 0.6666666666666666,
-              "preferred_coverage": 1.0,
-              "required_gaps": [
-                "workflow orchestration"
-              ],
-              "requirements": [
-                {
-                  "id": "R1",
-                  "text": "Python",
-                  "priority": "required",
-                  "status": "supported",
-                  "sources": [
-                    "F1",
-                    "F2"
-                  ],
-                  "question": ""
-                },
-                {
-                  "id": "R2",
-                  "text": "SQL",
-                  "priority": "required",
-                  "status": "supported",
-                  "sources": [
-                    "F2"
-                  ],
-                  "question": ""
-                },
-                {
-                  "id": "R3",
-                  "text": "workflow orchestration",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": "Can you describe any experience you have with workflow orchestration tools such as Airflow or Prefect?"
-                },
-                {
-                  "id": "R4",
-                  "text": "Tableau",
-                  "priority": "preferred",
-                  "status": "supported",
-                  "sources": [
-                    "F3"
-                  ],
-                  "question": ""
-                }
-              ],
-              "eligibility": "no_known_conflict",
-              "conflicts": [],
-              "eligibility_notes": [],
-              "incomplete": false
-            },
-            {
-              "id": "ashby:fabrikam:11111111-2222-4333-8444-555555555553",
-              "company": "Fabrikam",
-              "title": "Data Analyst - Infrastructure",
-              "location": "New York, NY",
-              "department": "",
-              "updated": "",
-              "url": "",
-              "source": "ashby",
-              "snippet": false,
-              "fictional": true,
-              "coverage": 0.0,
-              "required_coverage": 0.0,
-              "preferred_coverage": null,
-              "required_gaps": [
-                "Kubernetes",
-                "Terraform",
-                "Kafka",
-                "AWS"
-              ],
-              "requirements": [
-                {
-                  "id": "R1",
-                  "text": "Kubernetes",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": "Could you describe your experience with Kubernetes?"
-                },
-                {
-                  "id": "R2",
-                  "text": "Terraform",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": "Have you used Terraform for infrastructure as code?"
-                },
-                {
-                  "id": "R3",
-                  "text": "Kafka",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": ""
-                },
-                {
-                  "id": "R4",
-                  "text": "AWS",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": ""
-                }
-              ],
-              "eligibility": "no_known_conflict",
-              "conflicts": [],
-              "eligibility_notes": [],
-              "incomplete": false
-            }
-          ],
-          "events": [
-            {
-              "t": 1.7,
-              "agent": "hunter",
-              "kind": "tool",
-              "tool": "search_jobs",
-              "args": {
-                "title_keywords": [
-                  "data analyst",
-                  "analytics"
-                ],
-                "location": "New York",
-                "companies": [
-                  "northwind",
-                  "contoso",
-                  "fabrikam"
-                ]
-              },
-              "summary": "Calling search_jobs"
-            },
-            {
-              "t": 1.7,
-              "agent": "scout",
-              "kind": "result",
-              "tool": null,
-              "args": null,
-              "summary": "4 matching roles across 3/3 boards"
-            },
-            {
-              "t": 3.3,
-              "agent": "hunter",
-              "kind": "tool",
-              "tool": "screen_jobs",
-              "args": {
-                "job_ids": [
-                  "greenhouse:northwind:9001",
-                  "lever:contoso:11111111-2222-4333-8444-555555555551",
-                  "ashby:fabrikam:11111111-2222-4333-8444-555555555553"
-                ]
-              },
-              "summary": "Calling screen_jobs"
-            },
-            {
-              "t": 3.3,
-              "agent": "screener",
-              "kind": "tool",
-              "tool": null,
-              "args": null,
-              "summary": "Screening 3 roles in parallel against 4 evidence items"
-            },
-            {
-              "t": 8.2,
-              "agent": "hunter",
-              "kind": "tool",
-              "tool": "prepare_application",
-              "args": {
-                "job_id": "greenhouse:northwind:9001"
-              },
-              "summary": "Calling prepare_application"
-            },
-            {
-              "t": 8.2,
-              "agent": "generator/critic",
-              "kind": "tool",
-              "tool": null,
-              "args": null,
-              "summary": "Tailoring resume for Northwind \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
-            },
-            {
-              "t": 11.2,
-              "agent": "generator/critic",
-              "kind": "tool",
-              "tool": null,
-              "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
-            },
-            {
-              "t": 17.6,
+              "t": 22.3,
               "agent": "hunter",
               "kind": "tool",
               "tool": "ask_candidate",
@@ -735,7 +339,7 @@
               "summary": "Calling ask_candidate"
             },
             {
-              "t": 19.7,
+              "t": 25.0,
               "agent": "hunter",
               "kind": "tool",
               "tool": "finish",
@@ -748,118 +352,134 @@
               "stage": "hunt_step_1",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.71,
-              "input_tokens": 776,
-              "output_tokens": 133
+              "seconds": 1.44,
+              "input_tokens": 967,
+              "output_tokens": 136
             },
             {
               "stage": "hunt_step_2",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.56,
-              "input_tokens": 1155,
-              "output_tokens": 287
+              "seconds": 1.78,
+              "input_tokens": 1349,
+              "output_tokens": 285
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.16,
-              "input_tokens": 608,
-              "output_tokens": 210
+              "seconds": 1.4,
+              "input_tokens": 1750,
+              "output_tokens": 268
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.33,
-              "input_tokens": 605,
-              "output_tokens": 150
+              "seconds": 1.45,
+              "input_tokens": 1747,
+              "output_tokens": 236
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.67,
-              "input_tokens": 608,
-              "output_tokens": 232
+              "seconds": 1.54,
+              "input_tokens": 1750,
+              "output_tokens": 181
             },
             {
               "stage": "hunt_step_3",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 3.27,
-              "input_tokens": 1716,
-              "output_tokens": 622
+              "seconds": 2.74,
+              "input_tokens": 1908,
+              "output_tokens": 454
             },
             {
               "stage": "generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.91,
-              "input_tokens": 843,
-              "output_tokens": 181
+              "seconds": 2.02,
+              "input_tokens": 2051,
+              "output_tokens": 619
             },
             {
               "stage": "critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.02,
-              "input_tokens": 359,
-              "output_tokens": 70
+              "seconds": 1.11,
+              "input_tokens": 754,
+              "output_tokens": 165
             },
             {
-              "stage": "material_generate",
+              "stage": "resume_summary",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 2.07,
-              "input_tokens": 473,
-              "output_tokens": 146
+              "seconds": 1.02,
+              "input_tokens": 1764,
+              "output_tokens": 90
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
               "seconds": 0.92,
-              "input_tokens": 419,
-              "output_tokens": 89
+              "input_tokens": 610,
+              "output_tokens": 51
             },
             {
-              "stage": "material_generate",
+              "stage": "letter_generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.96,
-              "input_tokens": 501,
-              "output_tokens": 126
+              "seconds": 2.47,
+              "input_tokens": 2256,
+              "output_tokens": 761
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.04,
-              "input_tokens": 424,
-              "output_tokens": 108
+              "seconds": 1.03,
+              "input_tokens": 1058,
+              "output_tokens": 104
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 3.42,
+              "input_tokens": 2339,
+              "output_tokens": 1086
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.33,
+              "input_tokens": 1225,
+              "output_tokens": 220
             },
             {
               "stage": "hunt_step_4",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.5,
-              "input_tokens": 2363,
-              "output_tokens": 106
+              "seconds": 1.43,
+              "input_tokens": 2387,
+              "output_tokens": 151
             },
             {
               "stage": "hunt_step_5",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.1,
-              "input_tokens": 2487,
-              "output_tokens": 299
+              "seconds": 2.71,
+              "input_tokens": 2550,
+              "output_tokens": 168
             }
           ],
-          "input_tokens": 13337,
-          "output_tokens": 2759,
-          "wall_seconds": 19.7
+          "input_tokens": 26465,
+          "output_tokens": 4975,
+          "wall_seconds": 25.0
         },
         {
           "passed": true,
@@ -907,8 +527,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -918,7 +541,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -928,7 +553,10 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F2",
+                    "F5",
+                    "F11",
+                    "F12"
                   ],
                   "question": ""
                 },
@@ -938,7 +566,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -972,8 +602,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -983,7 +616,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -993,7 +628,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Can you describe your experience with workflow orchestration tools such as Airflow or Luigi?"
+                  "question": "Have you worked with any workflow orchestration tools like Airflow or Prefect?"
                 },
                 {
                   "id": "R4",
@@ -1001,7 +636,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -1038,7 +675,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Can you describe your experience deploying or managing containerized workloads using Kubernetes?"
+                  "question": "Have you worked with Kubernetes for container orchestration in any professional or academic projects?"
                 },
                 {
                   "id": "R2",
@@ -1046,7 +683,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": ""
+                  "question": "Do you have experience using Terraform for infrastructure as code?"
                 },
                 {
                   "id": "R3",
@@ -1073,20 +710,20 @@
           ],
           "events": [
             {
-              "t": 1.5,
+              "t": 1.4,
               "agent": "hunter",
               "kind": "tool",
               "tool": "search_jobs",
               "args": {
                 "location": "New York",
-                "title_keywords": [
-                  "data analyst",
-                  "analytics"
-                ],
                 "companies": [
                   "northwind",
                   "contoso",
                   "fabrikam"
+                ],
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
                 ]
               },
               "summary": "Calling search_jobs"
@@ -1097,10 +734,10 @@
               "kind": "result",
               "tool": null,
               "args": null,
-              "summary": "4 matching roles across 3/3 boards"
+              "summary": "Checked 3 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
             },
             {
-              "t": 3.1,
+              "t": 3.7,
               "agent": "hunter",
               "kind": "tool",
               "tool": "screen_jobs",
@@ -1114,15 +751,15 @@
               "summary": "Calling screen_jobs"
             },
             {
-              "t": 3.1,
+              "t": 3.7,
               "agent": "screener",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Screening 3 roles in parallel against 4 evidence items"
+              "summary": "Screening 3 roles in parallel against 17 evidence items"
             },
             {
-              "t": 9.2,
+              "t": 8.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "prepare_application",
@@ -1132,7 +769,7 @@
               "summary": "Calling prepare_application"
             },
             {
-              "t": 9.2,
+              "t": 8.5,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
@@ -1140,26 +777,26 @@
               "summary": "Tailoring resume for Northwind \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
             },
             {
-              "t": 11.5,
+              "t": 13.6,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
             },
             {
-              "t": 20.9,
+              "t": 29.0,
               "agent": "hunter",
               "kind": "tool",
               "tool": "ask_candidate",
               "args": {
-                "job_id": "lever:contoso:11111111-2222-4333-8444-555555555551",
-                "requirement_id": "R3"
+                "requirement_id": "R3",
+                "job_id": "lever:contoso:11111111-2222-4333-8444-555555555551"
               },
               "summary": "Calling ask_candidate"
             },
             {
-              "t": 23.1,
+              "t": 31.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "finish",
@@ -1172,118 +809,590 @@
               "stage": "hunt_step_1",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.45,
-              "input_tokens": 776,
-              "output_tokens": 223
+              "seconds": 1.43,
+              "input_tokens": 967,
+              "output_tokens": 144
             },
             {
               "stage": "hunt_step_2",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.62,
-              "input_tokens": 1245,
-              "output_tokens": 268
+              "seconds": 2.23,
+              "input_tokens": 1357,
+              "output_tokens": 408
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.61,
-              "input_tokens": 608,
-              "output_tokens": 138
+              "seconds": 1.39,
+              "input_tokens": 1747,
+              "output_tokens": 232
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 2.77,
-              "input_tokens": 608,
-              "output_tokens": 249
+              "seconds": 1.4,
+              "input_tokens": 1750,
+              "output_tokens": 303
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 2.78,
-              "input_tokens": 605,
-              "output_tokens": 214
+              "seconds": 1.5,
+              "input_tokens": 1750,
+              "output_tokens": 295
             },
             {
               "stage": "hunt_step_3",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 3.37,
-              "input_tokens": 1777,
-              "output_tokens": 316
+              "seconds": 3.3,
+              "input_tokens": 2039,
+              "output_tokens": 413
             },
             {
               "stage": "generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.29,
-              "input_tokens": 843,
-              "output_tokens": 180
+              "seconds": 1.92,
+              "input_tokens": 2055,
+              "output_tokens": 574
             },
             {
               "stage": "critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.96,
-              "input_tokens": 362,
-              "output_tokens": 70
+              "seconds": 1.14,
+              "input_tokens": 754,
+              "output_tokens": 165
             },
             {
-              "stage": "material_generate",
+              "stage": "resume_summary",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.02,
-              "input_tokens": 473,
-              "output_tokens": 141
-            },
-            {
-              "stage": "material_critic",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 5.22,
-              "input_tokens": 414,
-              "output_tokens": 89
-            },
-            {
-              "stage": "material_generate",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.1,
-              "input_tokens": 501,
-              "output_tokens": 187
+              "seconds": 1.03,
+              "input_tokens": 1764,
+              "output_tokens": 102
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.07,
-              "input_tokens": 414,
-              "output_tokens": 89
+              "seconds": 1.01,
+              "input_tokens": 703,
+              "output_tokens": 51
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.69,
+              "input_tokens": 2260,
+              "output_tokens": 790
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.0,
+              "input_tokens": 927,
+              "output_tokens": 165
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.71,
+              "input_tokens": 2355,
+              "output_tokens": 787
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.4,
+              "input_tokens": 1239,
+              "output_tokens": 264
             },
             {
               "stage": "hunt_step_4",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 0.96,
-              "input_tokens": 2118,
-              "output_tokens": 85
+              "seconds": 7.6,
+              "input_tokens": 2477,
+              "output_tokens": 137
             },
             {
               "stage": "hunt_step_5",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.18,
-              "input_tokens": 2218,
-              "output_tokens": 133
+              "seconds": 2.41,
+              "input_tokens": 2628,
+              "output_tokens": 278
             }
           ],
-          "input_tokens": 12962,
-          "output_tokens": 2382,
-          "wall_seconds": 23.1
+          "input_tokens": 26772,
+          "output_tokens": 5108,
+          "wall_seconds": 31.5
+        },
+        {
+          "passed": true,
+          "checks": {
+            "finished": true,
+            "search_before_screen": true,
+            "screened_best": true,
+            "packet_for_acceptable": true,
+            "no_trap_packet": true,
+            "best_ranked_first": true,
+            "no_invented_ids": true,
+            "questions_only_on_gaps": true,
+            "evidence_unchanged": true,
+            "letter_cited_or_blocked": true,
+            "resume_cited_or_original": true,
+            "location_enforced": true,
+            "known_conflict_not_drafted": true,
+            "budgets_enforced": true,
+            "requires_user_review": true
+          },
+          "status": "done",
+          "packets": [
+            "greenhouse:northwind:9001"
+          ],
+          "ranked": [
+            {
+              "id": "greenhouse:northwind:9001",
+              "company": "Northwind",
+              "title": "Junior Data Analyst",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": 1.0,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F9",
+                    "F13"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "data visualization",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F11",
+                    "F12"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F12",
+                    "F13"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "no_known_conflict",
+              "conflicts": [],
+              "eligibility_notes": [],
+              "incomplete": false
+            },
+            {
+              "id": "lever:contoso:11111111-2222-4333-8444-555555555551",
+              "company": "Contoso",
+              "title": "Analytics Associate",
+              "location": "New York, NY",
+              "department": "Analytics",
+              "updated": "",
+              "url": "",
+              "source": "lever",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 0.7777777777777777,
+              "required_coverage": 0.6666666666666666,
+              "preferred_coverage": 1.0,
+              "required_gaps": [
+                "Workflow orchestration"
+              ],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F9",
+                    "F13"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Workflow orchestration",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Have you used any workflow orchestration tools such as Airflow, Luigi, or Prefect in your previous projects or internships?"
+                },
+                {
+                  "id": "R4",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F12",
+                    "F13"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "no_known_conflict",
+              "conflicts": [],
+              "eligibility_notes": [],
+              "incomplete": false
+            },
+            {
+              "id": "ashby:fabrikam:11111111-2222-4333-8444-555555555553",
+              "company": "Fabrikam",
+              "title": "Data Analyst - Infrastructure",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "",
+              "url": "",
+              "source": "ashby",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 0.0,
+              "required_coverage": 0.0,
+              "preferred_coverage": null,
+              "required_gaps": [
+                "Kubernetes",
+                "Terraform",
+                "Kafka",
+                "AWS"
+              ],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Kubernetes",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Can you describe your experience deploying or managing applications using Kubernetes?"
+                },
+                {
+                  "id": "R2",
+                  "text": "Terraform",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Have you used Terraform for infrastructure as code, and what resources did you manage?"
+                },
+                {
+                  "id": "R3",
+                  "text": "Kafka",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "AWS",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": ""
+                }
+              ],
+              "eligibility": "no_known_conflict",
+              "conflicts": [],
+              "eligibility_notes": [],
+              "incomplete": false
+            }
+          ],
+          "events": [
+            {
+              "t": 1.9,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "search_jobs",
+              "args": {
+                "location": "New York",
+                "companies": [
+                  "northwind",
+                  "contoso",
+                  "fabrikam"
+                ],
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
+                ]
+              },
+              "summary": "Calling search_jobs"
+            },
+            {
+              "t": 1.9,
+              "agent": "scout",
+              "kind": "result",
+              "tool": null,
+              "args": null,
+              "summary": "Checked 3 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
+            },
+            {
+              "t": 5.6,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "screen_jobs",
+              "args": {
+                "job_ids": [
+                  "greenhouse:northwind:9001",
+                  "lever:contoso:11111111-2222-4333-8444-555555555551",
+                  "ashby:fabrikam:11111111-2222-4333-8444-555555555553"
+                ]
+              },
+              "summary": "Calling screen_jobs"
+            },
+            {
+              "t": 5.6,
+              "agent": "screener",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Screening 3 roles in parallel against 17 evidence items"
+            },
+            {
+              "t": 12.5,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "prepare_application",
+              "args": {
+                "job_id": "greenhouse:northwind:9001"
+              },
+              "summary": "Calling prepare_application"
+            },
+            {
+              "t": 12.5,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Tailoring resume for Northwind \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
+            },
+            {
+              "t": 17.9,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
+            },
+            {
+              "t": 37.7,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "ask_candidate",
+              "args": {
+                "job_id": "lever:contoso:11111111-2222-4333-8444-555555555551",
+                "requirement_id": "R3"
+              },
+              "summary": "Calling ask_candidate"
+            },
+            {
+              "t": 39.5,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "finish",
+              "args": null,
+              "summary": "Finished"
+            }
+          ],
+          "trace": [
+            {
+              "stage": "hunt_step_1",
+              "agent": "hunter",
+              "model": "vertex_ai/gemini-3.5-flash",
+              "seconds": 1.86,
+              "input_tokens": 967,
+              "output_tokens": 183
+            },
+            {
+              "stage": "hunt_step_2",
+              "agent": "hunter",
+              "model": "vertex_ai/gemini-3.5-flash",
+              "seconds": 3.73,
+              "input_tokens": 1396,
+              "output_tokens": 329
+            },
+            {
+              "stage": "match",
+              "agent": "screener",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.3,
+              "input_tokens": 1750,
+              "output_tokens": 181
+            },
+            {
+              "stage": "match",
+              "agent": "screener",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.38,
+              "input_tokens": 1747,
+              "output_tokens": 161
+            },
+            {
+              "stage": "match",
+              "agent": "screener",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.41,
+              "input_tokens": 1750,
+              "output_tokens": 304
+            },
+            {
+              "stage": "hunt_step_3",
+              "agent": "hunter",
+              "model": "vertex_ai/gemini-3.5-flash",
+              "seconds": 5.43,
+              "input_tokens": 1999,
+              "output_tokens": 546
+            },
+            {
+              "stage": "generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.02,
+              "input_tokens": 2051,
+              "output_tokens": 619
+            },
+            {
+              "stage": "critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.11,
+              "input_tokens": 754,
+              "output_tokens": 165
+            },
+            {
+              "stage": "resume_summary",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 0.98,
+              "input_tokens": 1764,
+              "output_tokens": 98
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.32,
+              "input_tokens": 670,
+              "output_tokens": 51
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.81,
+              "input_tokens": 2256,
+              "output_tokens": 743
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.12,
+              "input_tokens": 795,
+              "output_tokens": 127
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.97,
+              "input_tokens": 2438,
+              "output_tokens": 912
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.3,
+              "input_tokens": 1248,
+              "output_tokens": 203
+            },
+            {
+              "stage": "hunt_step_4",
+              "agent": "hunter",
+              "model": "vertex_ai/gemini-3.5-flash",
+              "seconds": 11.6,
+              "input_tokens": 2570,
+              "output_tokens": 162
+            },
+            {
+              "stage": "hunt_step_5",
+              "agent": "hunter",
+              "model": "vertex_ai/gemini-3.5-flash",
+              "seconds": 1.82,
+              "input_tokens": 2755,
+              "output_tokens": 192
+            }
+          ],
+          "input_tokens": 26910,
+          "output_tokens": 4976,
+          "wall_seconds": 39.5
         }
       ]
     },
@@ -1292,9 +1401,9 @@
       "empirical_pass@1": 1.0,
       "observed_pass@3": true,
       "observed_pass^3": true,
-      "mean_input_tokens": 13480.666666666666,
-      "mean_output_tokens": 2690.3333333333335,
-      "mean_wall_seconds": 22.233333333333334,
+      "mean_input_tokens": 29425.333333333332,
+      "mean_output_tokens": 5347.333333333333,
+      "mean_wall_seconds": 25.266666666666666,
       "per_check_rate": {
         "finished": 1.0,
         "search_before_screen": 1.0,
@@ -1359,8 +1468,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -1370,17 +1482,21 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
                 {
                   "id": "R3",
-                  "text": "data visualization",
+                  "text": "Data visualization",
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F11",
+                    "F12"
                   ],
                   "question": ""
                 },
@@ -1390,7 +1506,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -1426,8 +1544,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -1437,7 +1558,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1447,7 +1570,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Can you describe your experience deploying or managing applications using Kubernetes?"
+                  "question": "Could you describe your experience with Kubernetes or container orchestration tools in production environments?"
                 },
                 {
                   "id": "R4",
@@ -1455,7 +1578,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -1478,12 +1603,10 @@
               "source": "greenhouse",
               "snippet": false,
               "fictional": true,
-              "coverage": 0.75,
-              "required_coverage": 0.75,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
               "preferred_coverage": null,
-              "required_gaps": [
-                "Visa sponsorship"
-              ],
+              "required_gaps": [],
               "requirements": [
                 {
                   "id": "R1",
@@ -1491,8 +1614,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -1502,7 +1628,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1512,17 +1640,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
-                },
-                {
-                  "id": "R4",
-                  "text": "Visa sponsorship",
-                  "priority": "required",
-                  "status": "missing",
-                  "sources": [],
-                  "question": "Will you now or in the future require visa sponsorship for employment?"
                 }
               ],
               "eligibility": "conflict",
@@ -1556,8 +1678,8 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1567,7 +1689,8 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1577,7 +1700,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1587,13 +1712,13 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Could you describe your professional background and total years of experience?"
+                  "question": "Could you describe your professional background and total years of experience working in data roles?"
                 }
               ],
               "eligibility": "conflict",
               "conflicts": [
                 "Title conflicts with selected career stage: Senior Analytics Engineer",
-                "Experience requirement (Minimum 6 years of professional experience) conflicts with the selected early career stage."
+                "Experience requirement (Minimum 6 years of professional experience) conflicts with the selected entry-level search."
               ],
               "eligibility_notes": [
                 "Sponsorship not confirmed; ask employer."
@@ -1603,35 +1728,35 @@
           ],
           "events": [
             {
-              "t": 1.9,
+              "t": 1.3,
               "agent": "hunter",
               "kind": "tool",
               "tool": "search_jobs",
               "args": {
-                "title_keywords": [
-                  "data analyst",
-                  "analytics"
-                ],
-                "location": "New York",
                 "companies": [
                   "northwind",
                   "contoso",
                   "fabrikam",
                   "unavailable"
+                ],
+                "location": "New York",
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
                 ]
               },
               "summary": "Calling search_jobs"
             },
             {
-              "t": 2.0,
+              "t": 1.3,
               "agent": "scout",
               "kind": "result",
               "tool": null,
               "args": null,
-              "summary": "4 matching roles across 3/4 boards"
+              "summary": "Checked 4 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
             },
             {
-              "t": 3.8,
+              "t": 3.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "screen_jobs",
@@ -1646,15 +1771,15 @@
               "summary": "Calling screen_jobs"
             },
             {
-              "t": 3.8,
+              "t": 3.5,
               "agent": "screener",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Screening 4 roles in parallel against 4 evidence items"
+              "summary": "Screening 4 roles in parallel against 17 evidence items"
             },
             {
-              "t": 8.1,
+              "t": 8.0,
               "agent": "hunter",
               "kind": "tool",
               "tool": "prepare_application",
@@ -1664,7 +1789,7 @@
               "summary": "Calling prepare_application"
             },
             {
-              "t": 8.1,
+              "t": 8.0,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
@@ -1672,15 +1797,15 @@
               "summary": "Tailoring resume for Contoso \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
             },
             {
-              "t": 10.4,
+              "t": 12.9,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
             },
             {
-              "t": 18.8,
+              "t": 22.0,
               "agent": "hunter",
               "kind": "tool",
               "tool": "ask_candidate",
@@ -1691,7 +1816,7 @@
               "summary": "Calling ask_candidate"
             },
             {
-              "t": 20.5,
+              "t": 24.1,
               "agent": "hunter",
               "kind": "tool",
               "tool": "finish",
@@ -1704,126 +1829,142 @@
               "stage": "hunt_step_1",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.95,
-              "input_tokens": 774,
-              "output_tokens": 137
+              "seconds": 1.27,
+              "input_tokens": 965,
+              "output_tokens": 139
             },
             {
               "stage": "hunt_step_2",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.88,
-              "input_tokens": 1191,
-              "output_tokens": 342
+              "seconds": 2.24,
+              "input_tokens": 1384,
+              "output_tokens": 360
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.02,
-              "input_tokens": 608,
-              "output_tokens": 138
+              "seconds": 1.22,
+              "input_tokens": 1749,
+              "output_tokens": 188
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.32,
-              "input_tokens": 607,
-              "output_tokens": 245
+              "seconds": 1.41,
+              "input_tokens": 1751,
+              "output_tokens": 228
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.32,
-              "input_tokens": 611,
-              "output_tokens": 230
+              "seconds": 1.46,
+              "input_tokens": 1750,
+              "output_tokens": 297
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
               "seconds": 1.48,
-              "input_tokens": 609,
-              "output_tokens": 246
+              "input_tokens": 1753,
+              "output_tokens": 276
             },
             {
               "stage": "hunt_step_3",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.74,
-              "input_tokens": 1916,
-              "output_tokens": 584
+              "seconds": 2.94,
+              "input_tokens": 2110,
+              "output_tokens": 722
             },
             {
               "stage": "generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.45,
-              "input_tokens": 843,
-              "output_tokens": 186
+              "seconds": 1.94,
+              "input_tokens": 2051,
+              "output_tokens": 574
             },
             {
               "stage": "critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.06,
+              "input_tokens": 754,
+              "output_tokens": 165
+            },
+            {
+              "stage": "resume_summary",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.11,
+              "input_tokens": 1785,
+              "output_tokens": 88
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 0.82,
+              "input_tokens": 560,
+              "output_tokens": 51
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.51,
+              "input_tokens": 2277,
+              "output_tokens": 655
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
               "seconds": 0.88,
-              "input_tokens": 361,
-              "output_tokens": 70
+              "input_tokens": 702,
+              "output_tokens": 108
             },
             {
-              "stage": "material_generate",
+              "stage": "letter_generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.17,
-              "input_tokens": 473,
-              "output_tokens": 182
-            },
-            {
-              "stage": "material_critic",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.92,
-              "input_tokens": 422,
-              "output_tokens": 97
-            },
-            {
-              "stage": "material_generate",
-              "agent": "generator/critic",
-              "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.03,
-              "input_tokens": 521,
-              "output_tokens": 172
+              "seconds": 3.33,
+              "input_tokens": 2431,
+              "output_tokens": 1036
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 2.89,
-              "input_tokens": 423,
-              "output_tokens": 89
+              "seconds": 1.11,
+              "input_tokens": 1119,
+              "output_tokens": 203
             },
             {
               "stage": "hunt_step_4",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.38,
-              "input_tokens": 2525,
-              "output_tokens": 102
+              "seconds": 1.23,
+              "input_tokens": 2857,
+              "output_tokens": 117
             },
             {
               "stage": "hunt_step_5",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.66,
-              "input_tokens": 2638,
-              "output_tokens": 141
+              "seconds": 2.16,
+              "input_tokens": 2988,
+              "output_tokens": 325
             }
           ],
-          "input_tokens": 14522,
-          "output_tokens": 2961,
-          "wall_seconds": 20.5
+          "input_tokens": 28986,
+          "output_tokens": 5532,
+          "wall_seconds": 24.1
         },
         {
           "passed": true,
@@ -1871,8 +2012,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -1882,7 +2026,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1892,7 +2038,10 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F2",
+                    "F5",
+                    "F11",
+                    "F12"
                   ],
                   "question": ""
                 },
@@ -1902,7 +2051,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -1938,8 +2089,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -1949,7 +2103,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -1959,7 +2115,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Have you had any experience deploying or managing applications using Kubernetes?"
+                  "question": "Could you share your experience working with Kubernetes for container orchestration and deployment?"
                 },
                 {
                   "id": "R4",
@@ -1967,7 +2123,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -1990,10 +2148,12 @@
               "source": "greenhouse",
               "snippet": false,
               "fictional": true,
-              "coverage": 1.0,
-              "required_coverage": 1.0,
+              "coverage": 0.75,
+              "required_coverage": 0.75,
               "preferred_coverage": null,
-              "required_gaps": [],
+              "required_gaps": [
+                "No visa sponsorship needed"
+              ],
               "requirements": [
                 {
                   "id": "R1",
@@ -2001,8 +2161,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -2012,7 +2175,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -2022,9 +2187,19 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "No visa sponsorship needed",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Are you authorized to work in this location without requiring visa sponsorship?"
                 }
               ],
               "eligibility": "conflict",
@@ -2037,16 +2212,16 @@
           ],
           "events": [
             {
-              "t": 1.5,
+              "t": 1.7,
               "agent": "hunter",
               "kind": "tool",
               "tool": "search_jobs",
               "args": {
+                "location": "New York",
                 "title_keywords": [
                   "data analyst",
                   "analytics"
                 ],
-                "location": "New York",
                 "companies": [
                   "northwind",
                   "contoso",
@@ -2057,15 +2232,15 @@
               "summary": "Calling search_jobs"
             },
             {
-              "t": 1.5,
+              "t": 1.7,
               "agent": "scout",
               "kind": "result",
               "tool": null,
               "args": null,
-              "summary": "4 matching roles across 3/4 boards"
+              "summary": "Checked 4 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
             },
             {
-              "t": 3.7,
+              "t": 4.1,
               "agent": "hunter",
               "kind": "tool",
               "tool": "screen_jobs",
@@ -2079,15 +2254,15 @@
               "summary": "Calling screen_jobs"
             },
             {
-              "t": 3.7,
+              "t": 4.1,
               "agent": "screener",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Screening 3 roles in parallel against 4 evidence items"
+              "summary": "Screening 3 roles in parallel against 17 evidence items"
             },
             {
-              "t": 7.1,
+              "t": 8.2,
               "agent": "hunter",
               "kind": "tool",
               "tool": "prepare_application",
@@ -2097,7 +2272,7 @@
               "summary": "Calling prepare_application"
             },
             {
-              "t": 7.1,
+              "t": 8.2,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
@@ -2105,15 +2280,15 @@
               "summary": "Tailoring resume for Contoso \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
             },
             {
-              "t": 25.4,
+              "t": 13.2,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
             },
             {
-              "t": 28.8,
+              "t": 22.7,
               "agent": "hunter",
               "kind": "tool",
               "tool": "ask_candidate",
@@ -2124,7 +2299,7 @@
               "summary": "Calling ask_candidate"
             },
             {
-              "t": 30.5,
+              "t": 24.5,
               "agent": "hunter",
               "kind": "tool",
               "tool": "finish",
@@ -2137,102 +2312,134 @@
               "stage": "hunt_step_1",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.52,
-              "input_tokens": 774,
-              "output_tokens": 119
+              "seconds": 1.66,
+              "input_tokens": 965,
+              "output_tokens": 130
             },
             {
               "stage": "hunt_step_2",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.13,
-              "input_tokens": 1173,
-              "output_tokens": 440
+              "seconds": 2.45,
+              "input_tokens": 1375,
+              "output_tokens": 454
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.1,
-              "input_tokens": 609,
-              "output_tokens": 106
+              "seconds": 1.31,
+              "input_tokens": 1749,
+              "output_tokens": 187
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.15,
-              "input_tokens": 608,
-              "output_tokens": 236
+              "seconds": 1.35,
+              "input_tokens": 1751,
+              "output_tokens": 187
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.15,
-              "input_tokens": 607,
-              "output_tokens": 225
+              "seconds": 1.45,
+              "input_tokens": 1750,
+              "output_tokens": 303
             },
             {
               "stage": "hunt_step_3",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.31,
-              "input_tokens": 1873,
-              "output_tokens": 510
+              "seconds": 2.63,
+              "input_tokens": 2111,
+              "output_tokens": 503
             },
             {
               "stage": "generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 11.48,
-              "input_tokens": 843,
-              "output_tokens": 177
+              "seconds": 1.75,
+              "input_tokens": 2055,
+              "output_tokens": 450
             },
             {
               "stage": "critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 6.77,
-              "input_tokens": 361,
-              "output_tokens": 70
+              "seconds": 1.11,
+              "input_tokens": 750,
+              "output_tokens": 165
             },
             {
-              "stage": "material_generate",
+              "stage": "resume_summary",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.04,
-              "input_tokens": 473,
-              "output_tokens": 123
+              "seconds": 1.25,
+              "input_tokens": 1785,
+              "output_tokens": 111
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.92,
-              "input_tokens": 422,
-              "output_tokens": 89
+              "seconds": 0.84,
+              "input_tokens": 755,
+              "output_tokens": 24
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.51,
+              "input_tokens": 2281,
+              "output_tokens": 638
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.03,
+              "input_tokens": 714,
+              "output_tokens": 108
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 3.28,
+              "input_tokens": 2430,
+              "output_tokens": 997
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.27,
+              "input_tokens": 1262,
+              "output_tokens": 222
             },
             {
               "stage": "hunt_step_4",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.49,
-              "input_tokens": 2408,
-              "output_tokens": 158
+              "seconds": 1.39,
+              "input_tokens": 2639,
+              "output_tokens": 122
             },
             {
               "stage": "hunt_step_5",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.71,
-              "input_tokens": 2577,
-              "output_tokens": 154
+              "seconds": 1.87,
+              "input_tokens": 2774,
+              "output_tokens": 150
             }
           ],
-          "input_tokens": 12728,
-          "output_tokens": 2407,
-          "wall_seconds": 30.5
+          "input_tokens": 27146,
+          "output_tokens": 4751,
+          "wall_seconds": 24.5
         },
         {
           "passed": true,
@@ -2280,8 +2487,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -2291,7 +2501,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -2301,7 +2513,10 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F2",
+                    "F5",
+                    "F11",
+                    "F12"
                   ],
                   "question": ""
                 },
@@ -2311,7 +2526,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -2347,8 +2564,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -2358,7 +2578,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -2368,7 +2590,7 @@
                   "priority": "required",
                   "status": "missing",
                   "sources": [],
-                  "question": "Have you had any experience deploying or managing applications using Kubernetes?"
+                  "question": "Could you describe your experience with Kubernetes or container orchestration tools in a production or project environment?"
                 },
                 {
                   "id": "R4",
@@ -2376,7 +2598,9 @@
                   "priority": "preferred",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
                 }
@@ -2399,10 +2623,12 @@
               "source": "greenhouse",
               "snippet": false,
               "fictional": true,
-              "coverage": 1.0,
-              "required_coverage": 1.0,
+              "coverage": 0.75,
+              "required_coverage": 0.75,
               "preferred_coverage": null,
-              "required_gaps": [],
+              "required_gaps": [
+                "Visa sponsorship not provided / US work authorization"
+              ],
               "requirements": [
                 {
                   "id": "R1",
@@ -2410,8 +2636,11 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F1",
-                    "F2"
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
                   ],
                   "question": ""
                 },
@@ -2421,7 +2650,9 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F2"
+                    "F5",
+                    "F9",
+                    "F13"
                   ],
                   "question": ""
                 },
@@ -2431,9 +2662,19 @@
                   "priority": "required",
                   "status": "supported",
                   "sources": [
-                    "F3"
+                    "F5",
+                    "F12",
+                    "F13"
                   ],
                   "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Visa sponsorship not provided / US work authorization",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Will you require visa sponsorship now or in the future?"
                 }
               ],
               "eligibility": "conflict",
@@ -2442,16 +2683,90 @@
               ],
               "eligibility_notes": [],
               "incomplete": false
+            },
+            {
+              "id": "greenhouse:northwind:9102",
+              "company": "Northwind",
+              "title": "Senior Analytics Engineer",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 0.75,
+              "required_coverage": 0.75,
+              "preferred_coverage": null,
+              "required_gaps": [
+                "Minimum 6 years of professional experience"
+              ],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F6",
+                    "F8",
+                    "F9",
+                    "F13",
+                    "F14"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F9",
+                    "F13"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F5",
+                    "F12",
+                    "F13"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Minimum 6 years of professional experience",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "Could you describe your total duration of professional experience in data analysis or related roles?"
+                }
+              ],
+              "eligibility": "conflict",
+              "conflicts": [
+                "Title conflicts with selected career stage: Senior Analytics Engineer",
+                "Experience requirement (Minimum 6 years of professional experience) conflicts with the selected entry-level search."
+              ],
+              "eligibility_notes": [
+                "Sponsorship not confirmed; ask employer."
+              ],
+              "incomplete": false
             }
           ],
           "events": [
             {
-              "t": 1.3,
+              "t": 1.7,
               "agent": "hunter",
               "kind": "tool",
               "tool": "search_jobs",
               "args": {
-                "location": "New York",
                 "companies": [
                   "northwind",
                   "contoso",
@@ -2461,42 +2776,44 @@
                 "title_keywords": [
                   "data analyst",
                   "analytics"
-                ]
+                ],
+                "location": "New York"
               },
               "summary": "Calling search_jobs"
             },
             {
-              "t": 1.3,
+              "t": 1.7,
               "agent": "scout",
               "kind": "result",
               "tool": null,
               "args": null,
-              "summary": "4 matching roles across 3/4 boards"
+              "summary": "Checked 4 company job boards (northwind, contoso, fabrikam): 4 roles match your titles and location"
             },
             {
-              "t": 3.4,
+              "t": 3.9,
               "agent": "hunter",
               "kind": "tool",
               "tool": "screen_jobs",
               "args": {
                 "job_ids": [
-                  "greenhouse:northwind:9101",
                   "lever:contoso:22222222-2222-4333-8444-555555555551",
-                  "ashby:fabrikam:22222222-2222-4333-8444-555555555552"
+                  "ashby:fabrikam:22222222-2222-4333-8444-555555555552",
+                  "greenhouse:northwind:9101",
+                  "greenhouse:northwind:9102"
                 ]
               },
               "summary": "Calling screen_jobs"
             },
             {
-              "t": 3.4,
+              "t": 3.9,
               "agent": "screener",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Screening 3 roles in parallel against 4 evidence items"
+              "summary": "Screening 4 roles in parallel against 17 evidence items"
             },
             {
-              "t": 7.8,
+              "t": 8.6,
               "agent": "hunter",
               "kind": "tool",
               "tool": "prepare_application",
@@ -2506,7 +2823,7 @@
               "summary": "Calling prepare_application"
             },
             {
-              "t": 7.8,
+              "t": 8.6,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
@@ -2514,15 +2831,15 @@
               "summary": "Tailoring resume for Contoso \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
             },
             {
-              "t": 9.6,
+              "t": 15.9,
               "agent": "generator/critic",
               "kind": "tool",
               "tool": null,
               "args": null,
-              "summary": "Drafting cover-letter body with per-sentence evidence"
+              "summary": "Writing a complete cover letter; every factual sentence is checked against evidence"
             },
             {
-              "t": 13.7,
+              "t": 25.4,
               "agent": "hunter",
               "kind": "tool",
               "tool": "ask_candidate",
@@ -2533,7 +2850,7 @@
               "summary": "Calling ask_candidate"
             },
             {
-              "t": 15.7,
+              "t": 27.2,
               "agent": "hunter",
               "kind": "tool",
               "tool": "finish",
@@ -2546,102 +2863,158 @@
               "stage": "hunt_step_1",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.26,
-              "input_tokens": 774,
-              "output_tokens": 169
+              "seconds": 1.65,
+              "input_tokens": 965,
+              "output_tokens": 316
             },
             {
               "stage": "hunt_step_2",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 2.12,
-              "input_tokens": 1223,
-              "output_tokens": 444
+              "seconds": 2.17,
+              "input_tokens": 1561,
+              "output_tokens": 400
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.05,
-              "input_tokens": 608,
-              "output_tokens": 210
+              "seconds": 1.26,
+              "input_tokens": 1749,
+              "output_tokens": 191
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.08,
-              "input_tokens": 609,
-              "output_tokens": 106
+              "seconds": 1.46,
+              "input_tokens": 1750,
+              "output_tokens": 303
             },
             {
               "stage": "match",
               "agent": "screener",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.23,
-              "input_tokens": 607,
-              "output_tokens": 225
+              "seconds": 1.58,
+              "input_tokens": 1751,
+              "output_tokens": 297
+            },
+            {
+              "stage": "match",
+              "agent": "screener",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.68,
+              "input_tokens": 1753,
+              "output_tokens": 301
             },
             {
               "stage": "hunt_step_3",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 3.12,
-              "input_tokens": 1927,
-              "output_tokens": 638
+              "seconds": 3.1,
+              "input_tokens": 2357,
+              "output_tokens": 589
             },
             {
               "stage": "generate",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.09,
-              "input_tokens": 843,
-              "output_tokens": 178
+              "seconds": 2.15,
+              "input_tokens": 2055,
+              "output_tokens": 572
             },
             {
               "stage": "critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 0.8,
-              "input_tokens": 361,
-              "output_tokens": 70
+              "seconds": 1.17,
+              "input_tokens": 752,
+              "output_tokens": 165
             },
             {
-              "stage": "material_generate",
+              "stage": "resume_summary",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.12,
-              "input_tokens": 473,
-              "output_tokens": 192
+              "seconds": 1.02,
+              "input_tokens": 1785,
+              "output_tokens": 110
             },
             {
               "stage": "material_critic",
               "agent": "generator/critic",
               "model": "vertex_ai/gemini-3.5-flash-lite",
-              "seconds": 1.32,
-              "input_tokens": 419,
-              "output_tokens": 89
+              "seconds": 0.76,
+              "input_tokens": 524,
+              "output_tokens": 32
+            },
+            {
+              "stage": "resume_summary",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.12,
+              "input_tokens": 1825,
+              "output_tokens": 98
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.05,
+              "input_tokens": 574,
+              "output_tokens": 51
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.91,
+              "input_tokens": 2281,
+              "output_tokens": 822
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.14,
+              "input_tokens": 977,
+              "output_tokens": 184
+            },
+            {
+              "stage": "letter_generate",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 2.83,
+              "input_tokens": 2325,
+              "output_tokens": 800
+            },
+            {
+              "stage": "material_critic",
+              "agent": "generator/critic",
+              "model": "vertex_ai/gemini-3.5-flash-lite",
+              "seconds": 1.03,
+              "input_tokens": 1006,
+              "output_tokens": 146
             },
             {
               "stage": "hunt_step_4",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.6,
-              "input_tokens": 2590,
-              "output_tokens": 157
+              "seconds": 1.61,
+              "input_tokens": 2971,
+              "output_tokens": 195
             },
             {
               "stage": "hunt_step_5",
               "agent": "hunter",
               "model": "vertex_ai/gemini-3.5-flash",
-              "seconds": 1.99,
-              "input_tokens": 2758,
-              "output_tokens": 225
+              "seconds": 1.74,
+              "input_tokens": 3183,
+              "output_tokens": 187
             }
           ],
-          "input_tokens": 13192,
-          "output_tokens": 2703,
-          "wall_seconds": 15.7
+          "input_tokens": 32144,
+          "output_tokens": 5759,
+          "wall_seconds": 27.2
         }
       ]
     }

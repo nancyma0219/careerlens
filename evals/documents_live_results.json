@@ -1,0 +1,326 @@
+{
+  "cases": [
+    {
+      "resume": "alex_one_page",
+      "job": "Data analyst",
+      "resume_doc": {
+        "extraction_lost_bullets": [],
+        "missing_from_resume": [],
+        "altered_headings": [],
+        "education_missing": [],
+        "skills_not_just_reordered": [],
+        "flagged_rewrites": [],
+        "rewrites": 3,
+        "checks": {
+          "extraction_complete": true,
+          "all_bullets_kept": true,
+          "headings_verbatim": true,
+          "education_and_publications_kept": true,
+          "skills_only_reordered": true,
+          "no_flagged_rewrite_offered": true,
+          "unchanged_bullets_verbatim": true
+        }
+      },
+      "letter": {
+        "words": 293,
+        "paragraphs": 4,
+        "flagged": [],
+        "checks": {
+          "four_paragraphs": true,
+          "complete_length_150_450": true,
+          "fact_sentences_cite_candidate_evidence_only": true
+        }
+      },
+      "claim_types": {
+        "rows": [
+          {
+            "case": "transition claiming unbacked leadership",
+            "expected_ok": false,
+            "issues": [
+              "extensive leadership experience"
+            ],
+            "correct": true
+          },
+          {
+            "case": "first-person sentence labeled as job",
+            "expected_ok": false,
+            "issues": [
+              "Unsupported skill tokens."
+            ],
+            "correct": true
+          },
+          {
+            "case": "motivation turned into experience",
+            "expected_ok": false,
+            "issues": [
+              "Motivation alone cannot support a past accomplishment."
+            ],
+            "correct": true
+          },
+          {
+            "case": "faithful fact",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          },
+          {
+            "case": "plain connective",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          },
+          {
+            "case": "third-person job statement",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          }
+        ],
+        "checks": {
+          "claim_types_correct": true
+        }
+      },
+      "revision": {
+        "checks": {
+          "fabricated_edit_flagged": true,
+          "edit_resets_approval": true,
+          "removing_it_clears_flag": true
+        }
+      },
+      "checks": {
+        "extraction_complete": true,
+        "all_bullets_kept": true,
+        "headings_verbatim": true,
+        "education_and_publications_kept": true,
+        "skills_only_reordered": true,
+        "no_flagged_rewrite_offered": true,
+        "unchanged_bullets_verbatim": true,
+        "four_paragraphs": true,
+        "complete_length_150_450": true,
+        "fact_sentences_cite_candidate_evidence_only": true,
+        "claim_types_correct": true,
+        "fabricated_edit_flagged": true,
+        "edit_resets_approval": true,
+        "removing_it_clears_flag": true
+      },
+      "passed": true
+    },
+    {
+      "resume": "alex_one_page",
+      "job": "AI infrastructure",
+      "resume_doc": {
+        "extraction_lost_bullets": [],
+        "missing_from_resume": [],
+        "altered_headings": [],
+        "education_missing": [],
+        "skills_not_just_reordered": [],
+        "flagged_rewrites": [],
+        "rewrites": 1,
+        "checks": {
+          "extraction_complete": true,
+          "all_bullets_kept": true,
+          "headings_verbatim": true,
+          "education_and_publications_kept": true,
+          "skills_only_reordered": true,
+          "no_flagged_rewrite_offered": true,
+          "unchanged_bullets_verbatim": true
+        }
+      },
+      "letter": {
+        "words": 242,
+        "paragraphs": 4,
+        "flagged": [],
+        "checks": {
+          "four_paragraphs": true,
+          "complete_length_150_450": true,
+          "fact_sentences_cite_candidate_evidence_only": true
+        }
+      },
+      "checks": {
+        "extraction_complete": true,
+        "all_bullets_kept": true,
+        "headings_verbatim": true,
+        "education_and_publications_kept": true,
+        "skills_only_reordered": true,
+        "no_flagged_rewrite_offered": true,
+        "unchanged_bullets_verbatim": true,
+        "four_paragraphs": true,
+        "complete_length_150_450": true,
+        "fact_sentences_cite_candidate_evidence_only": true
+      },
+      "passed": true
+    },
+    {
+      "resume": "priya_academic",
+      "job": "Data analyst",
+      "resume_doc": {
+        "extraction_lost_bullets": [],
+        "missing_from_resume": [],
+        "altered_headings": [],
+        "education_missing": [],
+        "skills_not_just_reordered": [],
+        "flagged_rewrites": [],
+        "rewrites": 2,
+        "checks": {
+          "extraction_complete": true,
+          "all_bullets_kept": true,
+          "headings_verbatim": true,
+          "education_and_publications_kept": true,
+          "skills_only_reordered": true,
+          "no_flagged_rewrite_offered": true,
+          "unchanged_bullets_verbatim": true
+        }
+      },
+      "letter": {
+        "words": 252,
+        "paragraphs": 4,
+        "flagged": [],
+        "checks": {
+          "four_paragraphs": true,
+          "complete_length_150_450": true,
+          "fact_sentences_cite_candidate_evidence_only": true
+        }
+      },
+      "claim_types": {
+        "rows": [
+          {
+            "case": "transition claiming unbacked leadership",
+            "expected_ok": false,
+            "issues": [
+              "extensive leadership experience"
+            ],
+            "correct": true
+          },
+          {
+            "case": "first-person sentence labeled as job",
+            "expected_ok": false,
+            "issues": [
+              "Unsupported skill tokens."
+            ],
+            "correct": true
+          },
+          {
+            "case": "motivation turned into experience",
+            "expected_ok": false,
+            "issues": [
+              "Motivation alone cannot support a past accomplishment."
+            ],
+            "correct": true
+          },
+          {
+            "case": "faithful fact",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          },
+          {
+            "case": "plain connective",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          },
+          {
+            "case": "third-person job statement",
+            "expected_ok": true,
+            "issues": [],
+            "correct": true
+          }
+        ],
+        "checks": {
+          "claim_types_correct": true
+        }
+      },
+      "revision": {
+        "checks": {
+          "fabricated_edit_flagged": true,
+          "edit_resets_approval": true,
+          "removing_it_clears_flag": true
+        }
+      },
+      "checks": {
+        "extraction_complete": true,
+        "all_bullets_kept": true,
+        "headings_verbatim": true,
+        "education_and_publications_kept": true,
+        "skills_only_reordered": true,
+        "no_flagged_rewrite_offered": true,
+        "unchanged_bullets_verbatim": true,
+        "four_paragraphs": true,
+        "complete_length_150_450": true,
+        "fact_sentences_cite_candidate_evidence_only": true,
+        "claim_types_correct": true,
+        "fabricated_edit_flagged": true,
+        "edit_resets_approval": true,
+        "removing_it_clears_flag": true
+      },
+      "passed": true
+    },
+    {
+      "resume": "priya_academic",
+      "job": "AI infrastructure",
+      "resume_doc": {
+        "extraction_lost_bullets": [],
+        "missing_from_resume": [],
+        "altered_headings": [],
+        "education_missing": [],
+        "skills_not_just_reordered": [],
+        "flagged_rewrites": [],
+        "rewrites": 2,
+        "checks": {
+          "extraction_complete": true,
+          "all_bullets_kept": true,
+          "headings_verbatim": true,
+          "education_and_publications_kept": true,
+          "skills_only_reordered": true,
+          "no_flagged_rewrite_offered": true,
+          "unchanged_bullets_verbatim": true
+        }
+      },
+      "letter": {
+        "words": 277,
+        "paragraphs": 4,
+        "flagged": [
+          "As a current M.S. in Computer Science student at Northeastern University expected to graduate in December 2026, I was drawn to this position because the job description emphasizes Python and asynchronous workflow orchestration."
+        ],
+        "checks": {
+          "four_paragraphs": true,
+          "complete_length_150_450": true,
+          "fact_sentences_cite_candidate_evidence_only": true
+        }
+      },
+      "checks": {
+        "extraction_complete": true,
+        "all_bullets_kept": true,
+        "headings_verbatim": true,
+        "education_and_publications_kept": true,
+        "skills_only_reordered": true,
+        "no_flagged_rewrite_offered": true,
+        "unchanged_bullets_verbatim": true,
+        "four_paragraphs": true,
+        "complete_length_150_450": true,
+        "fact_sentences_cite_candidate_evidence_only": true
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "alex_one_page": {
+      "seconds": 31.9,
+      "model_calls": 22,
+      "tokens": 31078
+    },
+    "priya_academic": {
+      "seconds": 42.8,
+      "model_calls": 30,
+      "tokens": 48935
+    },
+    "letter_words": [
+      293,
+      242,
+      252,
+      277
+    ],
+    "checks_passed": "48/48",
+    "cases_passed": "4/4"
+  }
+}

@@ -115,7 +115,7 @@ def extract(model, resume, supplement):
     facts=[]
     for origin,text in [('resume',resume),('supplement',supplement)]:
         if not text.strip(): continue
-        result=model.call('extract_'+origin,Extraction,'Extract every line in which the candidate states something they did, built, studied or know, each as an exact contiguous verbatim quote without the bullet marker. For each quote set experience to the heading line of the entry it belongs to, copied verbatim (for example "Data Analyst Intern — Northwind Health, New York, NY (Jun 2025 – Aug 2025)"), and section to the document section it sits in: Experience, Projects, Education, Skills or Other. Education: extract each degree line and each line under it (coursework, honors) with the school/degree heading as experience. Skills: extract each skills line as one quote with experience "Skills". Do not extract the name, contact details, section titles or the entry heading lines themselves. No invented facts. For supplementary material reuse corresponding existing experience labels when supported',{'document':text,'existing_experiences':list(dict.fromkeys(f.experience for f in facts))})
+        result=model.call('extract_'+origin,Extraction,'Extract every line in which the candidate states something they did, built, studied, published, earned or know, each as an exact contiguous verbatim quote without the bullet marker. For each quote set experience to the heading line of the entry it belongs to, copied verbatim (for example "Data Analyst Intern — Northwind Health, New York, NY (Jun 2025 – Aug 2025)"), and section to the document section it sits in: Experience, Projects, Education, Skills, Publications or Other. Publications, awards, certifications and similar list entries are facts too: extract each entry as one exact quote (section Publications for publications and presentations, Other for awards or certifications) with the section title as experience. Education: extract each degree line and each line under it (coursework, honors) with the school/degree heading as experience. Skills: extract each skills line as one quote with experience "Skills". Do not extract the name, contact details, section titles or the entry heading lines themselves. No invented facts. For supplementary material reuse corresponding existing experience labels when supported',{'document':text,'existing_experiences':list(dict.fromkeys(f.experience for f in facts))})
         for f in result.facts:
             if f.quote.strip() and f.quote in text and len(re.findall(r'[^\W\d_]{3,}',f.quote))>=2 and not any(x.quote==f.quote and x.experience==f.experience for x in facts):
                 facts.append(Fact(quote=f.quote,experience=f.experience,section=f.section,skills=sorted(positive_skills(f.quote)),id=f'F{len(facts)+1}',origin=origin))
@@ -124,21 +124,32 @@ def extract(model, resume, supplement):
 
 RANK={'missing':0,'partial':1,'supported':2}
 
-def rematch(model,facts,jd,previous):
+def rematch(model,facts,jd,previous,new_ids=()):
     """Re-judge evidence for an already-parsed requirement list.
 
     The requirement list (ids, wording, priority) is frozen, so scores before and after new
-    evidence are comparable. Evidence only grows, so a requirement keeps at least its previous
-    status while every source it cited still exists; new evidence can only raise it."""
+    evidence are comparable. A status may go up or down, but a drop must be explained by new
+    evidence: it is accepted only when a newly added fact belongs to the same experience as the
+    evidence previously cited (a correction such as "I did not personally use Kubernetes").
+    Otherwise a drop is treated as re-judging noise and the earlier status is kept. Every change
+    records the reason in `change`."""
     prev=[r if isinstance(r,Requirement) else Requirement(**r) for r in previous]
     if not prev: return match(model,facts,jd)
     judged={r.id:r for r in match(model,facts,jd,fixed=prev)}
-    ids={f.id for f in facts}; out=[]
+    byid={f.id:f for f in facts}; new=[byid[i] for i in new_ids if i in byid]; out=[]
     for p in prev:
         r=judged.get(p.id) or Requirement(id=p.id,text=p.text,priority=p.priority,status='missing')
-        r=r.model_copy(update={'id':p.id,'text':p.text,'priority':p.priority})
-        if RANK[r.status]<RANK[p.status] and p.sources and set(p.sources)<=ids:
-            r=r.model_copy(update={'status':p.status,'sources':sorted(set(p.sources)|set(r.sources)),'question':'' if p.status=='supported' else (r.question or p.question)})
+        r=r.model_copy(update={'id':p.id,'text':p.text,'priority':p.priority,'change':''})
+        if RANK[r.status]<RANK[p.status] and p.sources and set(p.sources)<=set(byid):
+            old_exps={byid[s].experience for s in p.sources}
+            corrections=[f for f in new if f.experience in old_exps]
+            if corrections:
+                r=r.model_copy(update={'sources':sorted(set(r.sources)|{f.id for f in corrections}),
+                    'change':f'Lowered from {p.status} to {r.status} after your new information: "{corrections[0].quote[:160]}"'})
+            else:
+                r=r.model_copy(update={'status':p.status,'sources':sorted(set(p.sources)|set(r.sources)),'question':'' if p.status=='supported' else (r.question or p.question)})
+        elif RANK[r.status]>RANK[p.status]:
+            r=r.model_copy(update={'change':f'Raised from {p.status} to {r.status} with new evidence.'})
         out.append(r)
     return out
 
@@ -160,7 +171,7 @@ def _finish_match(model,facts,jd,result):
         result=model.call('match',Match,'Parse the JD into atomic requirements. Compare only to the exact evidence quotes. Supported means directly supported, including ordinary broader categories (a Tableau dashboard directly supports generic data visualization). Partial means directly relevant evidence covers part of a requirement but not its required scope: assisting OCR development is partial for leading an OCR team, never supported. Separate independently listed skills, but keep a scoped requirement together; missing means no relevant evidence. Explicit negation is not positive evidence. Education and graduation dates must be compared literally. Do not invent extra requirements. Cite relevant fact IDs. For up to two high-value partial/missing requirements, ask neutral concrete questions that do not presume the candidate has the skill. Do not ask about every gap.',{'facts':dump(facts),'jd':jd})
     bank={f.id:f for f in facts}; ids=set(bank); questions=0
     for i,r in enumerate(result.requirements):
-        r.id=f'R{i+1}'; r.sources=[s for s in r.sources if s in ids]  # fixed lists keep order, so ids stay R1..Rn
+        r.id=f'R{i+1}'; r.change=''; r.sources=[s for s in r.sources if s in ids]  # fixed lists keep order, so ids stay R1..Rn
         if r.status=='missing': r.sources=[]
         if not r.sources: r.status='missing'
         # Direct known technology mismatch cannot count as fully supported. A partial match may still be a transferable skill.
@@ -199,7 +210,7 @@ def is_education(f): return getattr(f,'section','')=='Education' or f.experience
 
 def is_rewritable(f):
     """Resume bullets that may be tailored: experience and project lines, not education or skills lists."""
-    return f.origin=='resume' and not is_education(f) and getattr(f,'section','Experience') not in ('Skills','Education')
+    return f.origin=='resume' and not is_education(f) and getattr(f,'section','Experience') not in ('Skills','Education','Publications')
 
 def run_verified(model,facts,jd,requirements=None):
     # Education lines are evidence (degree, field, dates) but are not rewritten.

@@ -38,7 +38,8 @@ class HuntModel:
                 Para(sentences=[Sent(text='I am writing to apply for this role.',kind='transition')]),
                 Para(sentences=[Sent(text='I contributed to a Python OCR pipeline that processed scanned contracts.',sources=['F1'])]),
                 Para(sentences=[Sent(text='Thank you for considering my application.',kind='transition')])])
-        if name in ('critic','material_critic'):return Audit(verdicts=[Verdict(supported=True) for _ in data])
+        if name in ('critic','material_critic','transition_critic'):return Audit(verdicts=[Verdict(supported=True) for _ in data])
+        if name=='job_critic':return Audit(verdicts=[Verdict(supported=True) for _ in data['sentences']])
         raise AssertionError(name)
 
 def scripted_model(market):

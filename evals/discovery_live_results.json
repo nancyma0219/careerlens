@@ -1,0 +1,116 @@
+{
+  "before": [
+    {
+      "id": "R1",
+      "text": "Experience using Temporal for workflow orchestration",
+      "priority": "required",
+      "status": "missing",
+      "sources": [],
+      "question": "Could you describe any experience you have with Temporal or other workflow orchestration tools?",
+      "change": ""
+    },
+    {
+      "id": "R2",
+      "text": "Kubernetes",
+      "priority": "required",
+      "status": "missing",
+      "sources": [],
+      "question": "Have you worked with Kubernetes or container orchestration platforms in your projects or internships?",
+      "change": ""
+    }
+  ],
+  "question": "Could you describe any experience you have with Temporal or other workflow orchestration tools?",
+  "after": [
+    {
+      "id": "R1",
+      "text": "Experience using Temporal for workflow orchestration",
+      "priority": "required",
+      "status": "supported",
+      "sources": [
+        "F14"
+      ],
+      "question": "",
+      "change": "Raised from missing to supported with new evidence."
+    },
+    {
+      "id": "R2",
+      "text": "Kubernetes",
+      "priority": "required",
+      "status": "missing",
+      "sources": [],
+      "question": "Could you describe any experience you have working with Kubernetes or container orchestration platforms?",
+      "change": ""
+    }
+  ],
+  "added_fact": {
+    "quote": "At Contoso Translations I used Temporal to orchestrate the asynchronous OCR jobs. I did not design the infrastructure or use Kubernetes.",
+    "experience": "Document AI Intern \u2014 Contoso Translations, Remote (Jan 2025 \u2013 May 2025)",
+    "skills": [],
+    "section": "Experience",
+    "id": "F14",
+    "origin": "user"
+  },
+  "trace": [
+    {
+      "stage": "extract_resume",
+      "agent": "workbench",
+      "model": "vertex_ai/gemini-3.5-flash-lite",
+      "seconds": 4.07,
+      "input_tokens": 882,
+      "output_tokens": 909
+    },
+    {
+      "stage": "match",
+      "agent": "workbench",
+      "model": "vertex_ai/gemini-3.5-flash-lite",
+      "seconds": 1.21,
+      "input_tokens": 1466,
+      "output_tokens": 181
+    },
+    {
+      "stage": "match",
+      "agent": "workbench",
+      "model": "vertex_ai/gemini-3.5-flash-lite",
+      "seconds": 1.12,
+      "input_tokens": 1566,
+      "output_tokens": 103
+    }
+  ],
+  "correction": {
+    "before": {
+      "id": "R1",
+      "text": "hands-on Kubernetes experience deploying services.",
+      "priority": "required",
+      "status": "supported",
+      "sources": [
+        "F1"
+      ],
+      "question": "",
+      "change": ""
+    },
+    "after": {
+      "id": "R1",
+      "text": "hands-on Kubernetes experience deploying services.",
+      "priority": "required",
+      "status": "missing",
+      "sources": [
+        "F2"
+      ],
+      "question": "Could you describe any professional experience where you directly deployed or managed services using Kubernetes?",
+      "change": "Lowered from supported to missing after your new information: \"Correction: on that project my responsibility was only data analysis. I did not personally use Kubernetes.\""
+    }
+  },
+  "checks": {
+    "initial_temporal_not_supported": true,
+    "initial_kubernetes_not_supported": true,
+    "asked_targeted_question": true,
+    "unconfirmed_answer_not_in_bank": true,
+    "confirmed_exact_answer_added_once": true,
+    "temporal_supported_after_confirmation": true,
+    "negated_kubernetes_not_supported": true,
+    "correction_initially_supported_or_partial": true,
+    "correction_lowers_kubernetes": true
+  },
+  "passed": true,
+  "seconds": 9.54
+}

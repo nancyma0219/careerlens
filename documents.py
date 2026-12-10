@@ -5,11 +5,12 @@ independent critic). Problems are highlighted, not hidden: the candidate reviews
 document, may edit it freely, and approves it once before export. Edited or new sentences are
 re-checked against the evidence bank on save.
 """
-import re, secrets
+import json, re, secrets
 from typing import Literal
 from pydantic import BaseModel, Field
 from agents import dump, run_verified, is_education, is_rewritable
 from career import Claim, audit_claims
+from schemas import Audit
 from checks import skills, numbers, positive_skills, SKILLS
 from schemas import Fact
 
@@ -48,16 +49,53 @@ def _motivation_fact(motivation):
     return Fact(id='M1', quote=motivation.strip(), experience='Application motivation (user-stated intent only)', origin='user', section='Other') if motivation.strip() else None
 
 
+FIRST_PERSON = re.compile(r"\b(?:I|I'm|I've|I'd|my|me|mine|myself)\b", re.I)
+
+TRANSITION_CRITIC = ('These are connecting sentences from a cover letter. For each one, judge ONLY what it says about the candidate. '
+                     'Accept it when it makes no claim about the candidate (greetings, "I am applying for", thanks, interest in '
+                     'discussing) or when every claim about the candidate (experience, skills, traits, seniority, achievements, '
+                     'scope) is supported by the evidence quotes given. Reject unsupported qualities or inflation such as '
+                     '"extensive leadership experience", "expert", "led teams", "years of experience" when the quotes do not say '
+                     'so. The job description is never evidence about the candidate. Return one verdict per input, in order.')
+
+
+def _transition_audit(model, sents, idx, evidence):
+    if not idx: return {}
+    verdicts = model.call('transition_critic', Audit, TRANSITION_CRITIC,
+                          [{'sentence': sents[i].text, 'evidence': evidence} for i in idx]).verdicts
+    if len(verdicts) != len(idx): return {i: ['Critic count mismatch.'] for i in idx}
+    return {i: ([] if v.supported and not v.issues else (v.issues or ['Claims something about you that your evidence does not show.']))
+            for i, v in zip(idx, verdicts)}
+
+
+JOB_CRITIC = ('These sentences from a cover letter describe the employer or the role. For each one, accept it when the job '
+              'description states or clearly paraphrases what it says (a summary of the role, the team, the product, or what '
+              'the posting asks for). Reject it when it adds facts about the employer that the job description does not '
+              'contain, or when it claims anything about the candidate. Return one verdict per input, in order.')
+
+
+def _job_audit(model, sents, idx, jd):
+    if not idx: return {}
+    verdicts = model.call('job_critic', Audit, JOB_CRITIC, {'job_description': jd, 'sentences': [sents[i].text for i in idx]}).verdicts
+    if len(verdicts) != len(idx): return {i: ['Critic count mismatch.'] for i in idx}
+    return {i: ([] if v.supported and not v.issues else (v.issues or ['Not stated in the job description.'])) for i, v in zip(idx, verdicts)}
+
+
 def check_sentences(model, sents, facts, jd='', motivation=''):
-    """Issues per sentence. Facts, employer statements and motivations need citations that pass
-    rules and the critic; connective sentences may not smuggle in skills or numbers."""
+    """Issues per sentence. Every sentence is checked; the evidence it may rely on depends on its kind.
+
+    fact        -> the candidate's own evidence (cited ids), rules + critic
+    job         -> the job description only; a job sentence that talks about the candidate ("I", "my")
+                   is checked as a fact sentence instead, so the JD can never vouch for the candidate
+    motivation  -> the user's own stated motivation only (never a past accomplishment)
+    transition  -> may echo skills/numbers the letter already backs with cited evidence, nothing new,
+                   and a separate critic checks any implied claim (e.g. "extensive leadership experience")
+    """
     bank = list(facts) + [_job_fact(jd)] + ([_motivation_fact(motivation)] if motivation.strip() else [])
-    issues = [[] for _ in sents]; to_audit = []
-    # A connecting sentence ("This LLM experience fits the role") may echo skills or numbers that the document
-    # already backs with cited evidence elsewhere; it can never introduce new ones (not even ones the job names).
-    by_id = {f.id: f for f in bank}
-    cited = ' '.join(by_id[x].quote for s in sents if s.kind != 'transition' for x in s.sources if x in by_id and x != 'M1')
-    echo = cited
+    by_id = {f.id: f for f in bank}; cand_ids = [f.id for f in facts]
+    issues = [[] for _ in sents]; to_audit = []; transitions = []
+    cited = [x for s in sents if s.kind == 'fact' for x in s.sources if x in by_id and x not in ('JD', 'M1')]
+    echo = ' '.join(by_id[x].quote for x in cited)
     echo_skills = {k.casefold() for k in skills(echo)}; echo_numbers = set(numbers(echo))
     for i, s in enumerate(sents):
         if s.kind == 'transition':
@@ -65,14 +103,25 @@ def check_sentences(model, sents, facts, jd='', motivation=''):
             new_numbers = sorted(n for n in numbers(s.text) if n not in echo_numbers)
             if new_skills or new_numbers:
                 issues[i] = ['States a skill or number without citing evidence: ' + ', '.join(new_skills + new_numbers)]
+            else: transitions.append(i)
             continue
-        if s.kind == 'job' and s.sources != ['JD']: s.sources = ['JD']
+        if s.kind == 'job':
+            if FIRST_PERSON.search(s.text):  # about the candidate: the JD is not evidence for that
+                s.sources = [x for x in s.sources if x not in ('JD',)] or cand_ids
+                s.kind = 'fact'
+            else: s.sources = ['JD']
+        if s.kind == 'fact': s.sources = [x for x in s.sources if x != 'JD'] or s.sources
         if s.kind == 'motivation' and not motivation.strip():
             issues[i] = ['No motivation was provided, so this personal reason may be invented.']; continue
+        if s.kind == 'motivation': s.sources = ['M1']
         to_audit.append(i)
+    jobs = [i for i in to_audit if sents[i].kind == 'job']; to_audit = [i for i in to_audit if i not in jobs]
     if to_audit:
         found = audit_claims(model, [Claim(text=sents[i].text, sources=sents[i].sources) for i in to_audit], bank)
         for i, e in zip(to_audit, found): issues[i] = e
+    for i, e in _job_audit(model, sents, jobs, jd).items(): issues[i] = e
+    quotes = [by_id[x].quote for x in dict.fromkeys(cited)] or [f.quote for f in facts][:30]
+    for i, e in _transition_audit(model, sents, transitions, quotes).items(): issues[i] = e
     return issues
 
 
@@ -189,7 +238,7 @@ def build_resume(model, facts, resume_text, jd, requirements, job=None):
         items.sort(key=lambda x: -x['relevance'])  # most relevant bullet first, original order otherwise
         entries.append({'section': section, 'heading': heading, 'bullets': items, 'relevance': sum(x['relevance'] for x in items)})
     entries.sort(key=lambda e: (order.get(e['section'], 3), -e['relevance']))
-    education = {}
+    education = {}; publications = [f.quote for f in facts if f.origin == 'resume' and getattr(f, 'section', '') == 'Publications']
     for f in facts:
         if f.origin == 'resume' and is_education(f): education.setdefault(f.experience, []).append(f.quote)
     # Summary: generated, then checked; one revision with feedback, keep the better round.
@@ -208,7 +257,7 @@ def build_resume(model, facts, resume_text, jd, requirements, job=None):
     new_order = {s: [e['heading'] for e in entries if e['section'] == s] for s in ('Experience', 'Projects', 'Other')}
     doc = {'kind': 'resume', 'id': secrets.token_urlsafe(8), 'job': job, 'header': _header_lines(resume_text, facts),
            'summary': summary, 'skills': _skill_inventory(facts, jd), 'skill_lines': _skill_lines(facts, jd), 'entries': entries,
-           'order_changed': {s: new_order[s] for s in new_order if new_order[s] != original_order[s]}, 'education': education,
+           'order_changed': {s: new_order[s] for s in new_order if new_order[s] != original_order[s]}, 'education': education, 'publications': publications,
            'history': history, 'approved': False, 'edited': False}
     doc['text'] = render_resume_text(doc)
     doc['units'] = resume_units(doc)
@@ -235,6 +284,8 @@ def render_resume_text(doc):
         for heading, lines in doc['education'].items():
             out.append(heading)
             out += ['- ' + l for l in lines if _norm(l) != _norm(heading)]
+    if doc.get('publications'):  # kept verbatim: citations are never rewritten
+        out += ['', 'PUBLICATIONS'] + ['- ' + p for p in doc['publications']]
     return '\n'.join(out).strip() + '\n'
 
 
@@ -253,7 +304,8 @@ def resume_units(doc):
 # ---------------------------------------------------------------------------
 # Cover letter
 
-LETTER_PROMPT = ('Write a complete, natural cover letter for this job, as structured sentences, 280-380 words in total. '
+LETTER_PROMPT = ('Write a complete, natural cover letter for this job, as structured sentences, 280-380 words in total '
+                 '(opening ~50 words, paragraph 2 ~110, paragraph 3 ~100, closing ~45); a letter under 250 words is too short. '
                  'greeting: "Dear Hiring Team at <Company>," (or "Dear Hiring Manager," if the company is unknown). paragraphs: '
                  'exactly 4. (1) Opening, 2-3 sentences: the exact role title and company, the candidate\'s current stage (degree, '
                  'school), and what in the job description matches their background. (2) Evidence, 3-5 sentences: the experience '
@@ -277,25 +329,47 @@ def candidate_name(resume_text):
     return ''
 
 
+SIGNOFF = re.compile(r'^\s*(sincerely|best regards|kind regards|warm regards|regards|best|respectfully|yours (truly|sincerely)|thank you)\s*,?\s*(\n.*)?$', re.I | re.S)
+
+
+def _drop_signoffs(draft):
+    """The model sometimes repeats the greeting or sign-off as a paragraph; those belong in their own fields."""
+    keep = []
+    for p in draft.paragraphs:
+        texts = [s.text.strip() for s in p.sentences]
+        if texts and all(SIGNOFF.match(t) or t.startswith('Dear ') or t == draft.closing.strip() for t in texts): continue
+        keep.append(p)
+    return draft.model_copy(update={'paragraphs': keep})
+
+
 def build_letter(model, facts, resume_text, jd, requirements, job=None, motivation=''):
     company = (job or {}).get('company', '')
     data = {'facts': dump(facts), 'jd': jd, 'job': job or {}, 'company': company, 'candidate_name': candidate_name(resume_text),
             'motivation_M1': motivation.strip(), 'requirements': [r if isinstance(r, dict) else r.model_dump() for r in (requirements or [])]}
     best, feedback, history = None, [], []
-    for attempt in range(2):
-        draft = model.call('letter_generate', LetterDraft, LETTER_PROMPT, {**data, 'feedback': feedback})
+    for attempt in range(3):
+        if attempt == 2 and not (best and best[2][:2] == (0, True)): break  # third round only to fix length
+        draft = _drop_signoffs(model.call('letter_generate', LetterDraft, LETTER_PROMPT, {**data, 'feedback': feedback}))
         sents = [s for p in draft.paragraphs for s in p.sentences]
         found = check_sentences(model, sents, facts, jd, motivation)
         history += [{'round': attempt + 1, 'text': s.text, 'issues': e} for s, e in zip(sents, found)]
         bad = sum(1 for e in found if e)
         words = sum(len(s.text.split()) for s in sents)
-        short = words < 230 or len(draft.paragraphs) < 4
-        score = (bad, short)
+        short = words < 230 or len(draft.paragraphs) != 4
+        score = (bad, short, -min(words, 380))  # fewest flags, then right structure, then closer to full length
         if sents and (best is None or score <= best[2]): best = (draft, found, score)
         if sents and not bad and not short: break
         feedback = [{'text': s.text, 'issues': e} for s, e in zip(sents, found) if e]
-        if short: feedback.append({'text': f'(whole letter: {words} words, {len(draft.paragraphs)} paragraphs)',
-                                   'issues': ['Too short: write 4 paragraphs and 280-380 words, adding concrete specifics from the quotes.']})
+        if short:
+            used = {x for s in sents for x in s.sources}
+            unused = [{'id': f.id, 'experience': f.experience, 'quote': f.quote} for f in facts
+                      if f.id not in used and getattr(f, 'section', '') not in ('Skills', 'Education')][:8]
+            per = [sum(len(s.text.split()) for s in p.sentences) for p in draft.paragraphs]
+            feedback.append({'text': f'(whole letter: {words} words; paragraph lengths {per})',
+                             'issues': ['Too short. Keep every verified sentence above and expand to exactly 4 paragraphs and 280-380 words: '
+                                        'opening ~50 words, paragraph 2 ~110 words, paragraph 3 ~100 words, closing ~45 words. Add concrete '
+                                        'detail (what was built, tools, scale, results) by citing more quotes, for example these unused ones: '
+                                        + json.dumps(unused, ensure_ascii=False) + '. Greeting and sign-off stay in their own fields.']})
     if best is None: raise ValueError('The model did not return a letter. Try again.')
     draft, found, _ = best
     paragraphs, k = [], 0
@@ -354,9 +428,22 @@ def recheck_edit(model, doc, new_text, facts, resume_text, jd):
             u = {'text': t, 'sources': [f.id for f in facts], 'issues': [], 'origin': 'edit', 'kind': 'fact'}
             units.append(u); fresh.append(u)
     if fresh:
-        bank = list(facts) + [_job_fact(jd)] + ([_motivation_fact(doc.get('motivation', ''))] if doc.get('motivation') else [])
-        sents = [Sent(text=u['text'], sources=[f.id for f in bank], kind='fact') for u in fresh]
-        found = audit_claims(model, [Claim(text=s.text, sources=s.sources) for s in sents], bank)
+        # Edited lines are first checked as claims about the candidate, against the candidate's evidence only
+        # (plus their stated motivation). Only a line that does not talk about the candidate may instead be
+        # backed by the job description. The JD never vouches for the candidate.
+        mot = _motivation_fact(doc.get('motivation', '')) if doc.get('motivation') else None
+        cand = list(facts) + ([mot] if mot else [])
+        found = audit_claims(model, [Claim(text=u['text'], sources=[f.id for f in cand]) for u in fresh], cand)
+        company = ((doc.get('job') or {}).get('company') or '').casefold()
+        about_job = lambda t: bool(re.search(r'\b(?:role|position|team|company|job|your|you|the posting|this opportunity)\b', t, re.I)
+                                   or (company and company in t.casefold()))
+        retry = [k for k, (u, e) in enumerate(zip(fresh, found))
+                 if e and doc['kind'] == 'letter' and not FIRST_PERSON.search(u['text']) and about_job(u['text'])]
+        if retry and jd.strip():
+            res = _job_audit(model, [Sent(text=fresh[k]['text'], kind='job') for k in retry], list(range(len(retry))), jd)
+            again = [res[n] for n in range(len(retry))]
+            for k, e in zip(retry, again):
+                if not e: found[k] = []; fresh[k].update(kind='job', sources=['JD'])
         for u, e in zip(fresh, found): u['issues'] = e
     doc.update(text=new_text if new_text.endswith('\n') else new_text + '\n', units=units, edited=True, approved=False)
     return doc

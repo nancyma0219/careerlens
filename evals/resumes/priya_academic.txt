@@ -1,0 +1,30 @@
+PRIYA NAIR
+Boston, MA · priya.nair@example.org · (555) 014-7731 · priyanair-demo.github.io
+
+EDUCATION
+Northeastern University — M.S. in Computer Science, expected Dec 2026
+- Coursework: Natural Language Processing, Distributed Systems, Machine Learning
+Wellesley College — B.A. in Mathematics and Linguistics, May 2023
+- Thesis: morphological segmentation for low-resource languages
+
+EXPERIENCE
+Machine Learning Intern — Lumen Clinical AI, Cambridge, MA (Jun 2025 – Aug 2025)
+- Fine-tuned a BERT classifier in PyTorch to route 40,000 patient messages, raising routing accuracy from 81% to 89%.
+- Wrote Airflow jobs that refreshed the labeled training set nightly from a PostgreSQL warehouse.
+Data Engineering Intern — Harbor Freight Analytics, Remote (Jan 2025 – Apr 2025)
+- Migrated 14 legacy cron scripts to dbt models in BigQuery with tests and documentation.
+- Built a Looker dashboard tracking late shipments for the operations team.
+Research Assistant — Computational Linguistics Lab, Wellesley College (Sep 2021 – May 2023)
+- Annotated 2,500 sentences for a morphology corpus and measured inter-annotator agreement.
+- Implemented a CRF baseline in Python with scikit-learn for segmentation experiments.
+
+PROJECTS
+Open-Source Contribution — spaCy (Summer 2024)
+- Fixed a tokenizer bug for Malayalam and added regression tests; the pull request was merged.
+
+PUBLICATIONS
+- Nair, P. and Okafor, D. "Low-Resource Morphological Segmentation with Weak Supervision." Workshop on Computational Morphology, 2023.
+
+SKILLS
+Languages: Python, SQL, Java
+ML & Data: PyTorch, scikit-learn, Hugging Face Transformers, Airflow, dbt, BigQuery, PostgreSQL, Looker

@@ -1,3 +1,4 @@
+import re
 """Complete resume and cover letter: generated whole, checked per sentence, edited, approved once, exported."""
 import json
 import pytest
@@ -59,6 +60,11 @@ class DocModel:
         if name in ('critic', 'material_critic'):
             bad = lambda b: 'Kubernetes' in b or 'Mentored' in b
             return Audit(verdicts=[Verdict(supported=not bad(row['bullet']), issues=['Unsupported'] if bad(row['bullet']) else []) for row in data])
+        if name == 'job_critic':
+            return Audit(verdicts=[Verdict(supported=('2 million' in s and '2 million' in data['job_description']) or 'role' in s.lower()) for s in data['sentences']])
+        if name == 'transition_critic':
+            bad = lambda s: re.search(r'leadership|expert', s, re.I)
+            return Audit(verdicts=[Verdict(supported=not bad(row['sentence']), issues=['Unsupported leadership claim'] if bad(row['sentence']) else []) for row in data])
         if name == 'extract_resume':
             return Extraction(facts=[FactDraft(quote=f.quote, experience=f.experience, section=f.section) for f in FACTS])
         if name == 'match':
@@ -160,3 +166,34 @@ def test_transition_may_echo_skills_already_cited():
              Sent(text='This Kubernetes experience fits the role.', kind='transition')]
     found = check_sentences(DocModel(), sents, FACTS, JD)
     assert found[1] == [] and 'Kubernetes' in found[2][0]
+
+
+def test_transition_cannot_claim_unbacked_qualities_and_jd_never_vouches():
+    sents = [Sent(text='I contributed to a Python OCR pipeline for scanned contracts.', sources=['F3']),
+             Sent(text='My extensive leadership experience makes me an ideal candidate.', kind='transition'),
+             Sent(text='I have deep Kubernetes experience that this role requires.', kind='job', sources=['JD']),
+             Sent(text='This role needs strong SQL skills.', kind='job', sources=['JD'])]
+    m = DocModel(); found = check_sentences(m, sents, FACTS, JD + ' Required: Kubernetes.')
+    assert found[0] == [] and found[3] == []
+    assert found[1] == ['Unsupported leadership claim']       # no new tokens, but the transition critic catches it
+    assert found[2] and sents[2].kind == 'fact' and 'JD' not in sents[2].sources   # first person: judged as a candidate claim
+
+
+def test_edit_cannot_use_job_description_as_candidate_evidence():
+    m = DocModel(); d = build_letter(m, FACTS, RESUME, JD + ' Required: Kubernetes.', REQS, {'company': 'Acme', 'title': 'Data Analyst'})
+    d = recheck_edit(m, d, d['text'] + '\nI have Kubernetes experience.\n', FACTS, RESUME, JD + ' Required: Kubernetes.')
+    assert 'I have Kubernetes experience.' in [u['text'] for u in flagged(d)]
+
+
+def test_signoff_repeated_as_paragraph_is_removed():
+    from documents import _drop_signoffs
+    d = LetterDraft(greeting='Dear Hiring Team,', closing='Sincerely,\nAlex Rivera', paragraphs=[
+        Para(sentences=[Sent(text='I am applying for the Data Analyst role.', kind='transition')]),
+        Para(sentences=[Sent(text='Sincerely,\nAlex Rivera', kind='transition')])])
+    assert len(_drop_signoffs(d).paragraphs) == 1
+
+
+def test_number_words_match_abbreviations():
+    from checks import numbers
+    assert numbers('1.2 million rows and 40 percent') == numbers('1.2M rows and 40%')
+    assert numbers('2 days') != numbers('2M days')

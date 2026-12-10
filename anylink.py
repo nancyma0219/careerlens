@@ -32,19 +32,36 @@ def _public_host(host):
     return True
 
 
+def _check_url(url):
+    u = urlsplit(url)
+    if u.scheme != 'https' or u.username or u.password or (u.port not in (None, 443)):
+        raise LinkError('Only public https job pages (standard port) can be read.')
+    if _site_block(u.hostname): raise LinkError(_site_block(u.hostname))
+    if not _public_host(u.hostname): raise LinkError('Only public https job pages can be read.')
+    return u
+
+
 def default_fetch(url, method='GET', body=None):
-    """GET/POST one public URL; every redirect hop is re-checked. Returns (status, text, final_url)."""
+    """GET/POST one public URL. Every redirect hop is re-checked (scheme, port, blocked sites, public IP);
+    after connecting, the actual peer address is checked again (defeats DNS rebinding between the check and
+    the request) and the body is streamed with a hard size cap. Returns (status, text, final_url)."""
     import httpx
     for _ in range(4):
-        u = urlsplit(url)
-        if u.scheme != 'https' or u.username or u.password or not _public_host(u.hostname):
-            raise LinkError('Only public https job pages can be read.')
+        _check_url(url)
         with httpx.Client(timeout=12, follow_redirects=False, headers={'User-Agent': UA, 'Accept': 'text/html,application/json'}) as c:
-            r = c.request(method, url, json=body) if body is not None else c.request(method, url)
-            if r.is_redirect and r.headers.get('location'):
-                url = urljoin(url, r.headers['location']); method = 'GET'; body = None; continue
-            if len(r.content) > MAX_BYTES: raise LinkError('That page is too large to read. Paste the description instead.')
-            return r.status_code, r.text, url
+            with c.stream(method, url, **({'json': body} if body is not None else {})) as r:
+                stream = r.extensions.get('network_stream')
+                peer = stream.get_extra_info('server_addr') if stream is not None else None
+                if peer and not ipaddress.ip_address(peer[0]).is_global:
+                    raise LinkError('Only public https job pages can be read.')
+                if r.is_redirect and r.headers.get('location'):
+                    url = urljoin(url, r.headers['location']); method = 'GET'; body = None; continue
+                chunks, size = [], 0
+                for chunk in r.iter_bytes():
+                    size += len(chunk)
+                    if size > MAX_BYTES: raise LinkError('That page is too large to read. Paste the description instead.')
+                    chunks.append(chunk)
+                return r.status_code, b''.join(chunks).decode(r.encoding or 'utf-8', 'replace'), url
     raise LinkError('Too many redirects. Paste the description instead.')
 
 

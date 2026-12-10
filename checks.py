@@ -30,6 +30,9 @@ def positive_skills(t):
 
 def numbers(t):
     # Keep percent and magnitude markers; don't allow 40 -> 40% or 2 -> 2M.
+    # "1.2 million" and "1.2M" are the same number; "40 percent" and "40%" too.
+    t=re.sub(r'(\d)\s*(?:million|mn)\b',r'\1M',t,flags=re.I); t=re.sub(r'(\d)\s*(?:billion|bn)\b',r'\1B',t,flags=re.I)
+    t=re.sub(r'(\d)\s*thousand\b',r'\1K',t,flags=re.I); t=re.sub(r'(\d)\s*percent\b',r'\1%',t,flags=re.I)
     return {re.sub(r'\s|,','',m).lower() for m in re.findall(r'(?<!\w)\d[\d,]*(?:\.\d+)?(?:\s*(?:%|[kKmMbBxX](?!\w)))?',t)}
 
 def check(b: Bullet, facts: list[Fact]):

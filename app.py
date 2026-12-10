@@ -139,7 +139,7 @@ def confirm(sid:str):
         try:
             if any(f.quote==p['quote'] and f.experience==p['experience'] for f in s['facts']): raise HTTPException(409,'That evidence already exists. Discard the pending answer.')
             new=Fact(id=f'F{len(s["facts"])+1}',quote=p['quote'],experience=p['experience'],origin='user',skills=[])
-            bank=s['facts']+[new]; requirements=(rematch(s['model'],bank,s['jd'],s['requirements']) if s['requirements'] else match(s['model'],bank,s['jd'])) if s['jd'] else []
+            bank=s['facts']+[new]; requirements=(rematch(s['model'],bank,s['jd'],s['requirements'],new_ids=[new.id]) if s['requirements'] else match(s['model'],bank,s['jd'])) if s['jd'] else []
             s.update(facts=bank,requirements=requirements,pending_fact=None,bullets=[],history=[],revision=s['revision']+1,basis=s['basis']+1)
             for item in s['inbox']:
                 if item['id']==p.get('inbox_id'): item.update(status='done',answered_fact=new.id)
@@ -466,7 +466,7 @@ def rescreen(sid:str,req:Rescreen):
     with s['mutex']:
         h.facts=list(s['facts'])
         prior=h.screened.get(req.job_id)
-        try: result=h.screen_one(req.job_id,previous=prior['requirements'] if prior else None)
+        try: result=h.screen_one(req.job_id,previous=prior['requirements'] if prior else None,previous_facts=(prior or {}).get('fact_ids'))
         except Exception as e: fail(e)
         before=prior.get('coverage') if prior else None
         h.screened[req.job_id]=result; SessionPort(s).track(h.postings[req.job_id],coverage=result['coverage'])
@@ -527,9 +527,14 @@ def watch(sid:str):
 class JobUrl(BaseModel):
     url:str=Field(min_length=10,max_length=500)
 
+LINK_READS={}  # session id -> recent timestamps; a simple per-session limit on server-side page fetches
+def _limit_links(sid,limit=12,window=600):
+    now=time.time(); hits=[t for t in LINK_READS.get(sid,[]) if now-t<window]
+    if len(hits)>=limit: raise HTTPException(429,'Too many links in a short time. Wait a few minutes, or paste the description.')
+    LINK_READS[sid]=hits+[now]
 @app.post('/api/session/{sid}/job-url')
 def job_from_url(sid:str,req:JobUrl):
-    s=get(sid)
+    s=get(sid); _limit_links(sid)
     try: p=fetch_url(BOARDS,req.url)
     except ValueError as e: raise HTTPException(422,str(e))
     except Exception as e: fail(e)
@@ -612,7 +617,7 @@ def export_document(sid:str,kind:str,format:str='text'):
         if not d['approved']: raise HTTPException(409,'Review and approve the document before exporting.')
         company=((d.get('job') or {}).get('company') or 'role').replace(' ','-')
         name=f"{'resume' if kind=='resume' else 'cover-letter'}-{company}"
-        if format=='text': return {'text':d['text'],'filename':name+'.txt'}
+        if format=='text': return {'text':d['text'],'filename':name+'.txt','verified':not d.get('approved_with_flags'),'unverified_sentences':d.get('approved_with_flags',0)}
         if format=='docx':
             return Response(to_docx(d),media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                             headers={'Content-Disposition':f'attachment; filename="{name}.docx"'})

@@ -5,7 +5,7 @@ class FactDraft(BaseModel):
     quote: str
     experience: str  # the entry's heading line as written (role, organization, dates)
     skills: list[str] = Field(default_factory=list)
-    section: Literal['Experience','Projects','Education','Skills','Other'] = 'Experience'
+    section: Literal['Experience','Projects','Education','Skills','Publications','Other'] = 'Experience'
 class Extraction(BaseModel):
     facts: list[FactDraft]
 class Fact(FactDraft):
@@ -18,6 +18,7 @@ class Requirement(BaseModel):
     status: Literal['supported','partial','missing']
     sources: list[str] = Field(default_factory=list)
     question: str = ''
+    change: str = ''
 class Match(BaseModel):
     requirements: list[Requirement]
 class Bullet(BaseModel):

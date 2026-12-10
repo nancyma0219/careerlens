@@ -238,15 +238,15 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 1.96,
+      "seconds": 2.05,
       "input_tokens": 283,
-      "output_tokens": 32
+      "output_tokens": 25
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.9,
+      "seconds": 0.86,
       "input_tokens": 285,
       "output_tokens": 32
     },
@@ -254,15 +254,15 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.64,
+      "seconds": 0.79,
       "input_tokens": 291,
-      "output_tokens": 25
+      "output_tokens": 32
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.79,
+      "seconds": 0.96,
       "input_tokens": 284,
       "output_tokens": 32
     },
@@ -272,13 +272,13 @@
       "model": "vertex_ai/gemini-3.5-flash-lite",
       "seconds": 0.75,
       "input_tokens": 288,
-      "output_tokens": 25
+      "output_tokens": 32
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 1.5,
+      "seconds": 0.85,
       "input_tokens": 288,
       "output_tokens": 32
     },
@@ -286,7 +286,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.73,
+      "seconds": 0.82,
       "input_tokens": 284,
       "output_tokens": 32
     },
@@ -294,23 +294,23 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.7,
+      "seconds": 1.02,
       "input_tokens": 290,
-      "output_tokens": 32
-    },
-    {
-      "stage": "critic",
-      "agent": "workbench",
-      "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.83,
-      "input_tokens": 279,
       "output_tokens": 25
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.82,
+      "seconds": 0.78,
+      "input_tokens": 279,
+      "output_tokens": 32
+    },
+    {
+      "stage": "critic",
+      "agent": "workbench",
+      "model": "vertex_ai/gemini-3.5-flash-lite",
+      "seconds": 0.94,
       "input_tokens": 288,
       "output_tokens": 32
     },
@@ -318,7 +318,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.9,
+      "seconds": 0.93,
       "input_tokens": 283,
       "output_tokens": 48
     },
@@ -326,7 +326,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.66,
+      "seconds": 0.79,
       "input_tokens": 296,
       "output_tokens": 48
     },
@@ -334,23 +334,23 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.68,
+      "seconds": 0.81,
       "input_tokens": 286,
-      "output_tokens": 41
+      "output_tokens": 35
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.96,
+      "seconds": 0.84,
       "input_tokens": 295,
-      "output_tokens": 69
+      "output_tokens": 43
     },
     {
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.87,
+      "seconds": 1.02,
       "input_tokens": 283,
       "output_tokens": 48
     },
@@ -358,7 +358,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.87,
+      "seconds": 0.81,
       "input_tokens": 284,
       "output_tokens": 54
     },
@@ -366,7 +366,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.88,
+      "seconds": 0.94,
       "input_tokens": 282,
       "output_tokens": 48
     },
@@ -374,7 +374,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 0.8,
+      "seconds": 0.91,
       "input_tokens": 282,
       "output_tokens": 48
     },
@@ -382,7 +382,7 @@
       "stage": "critic",
       "agent": "workbench",
       "model": "vertex_ai/gemini-3.5-flash-lite",
-      "seconds": 2.17,
+      "seconds": 0.89,
       "input_tokens": 286,
       "output_tokens": 48
     }
