@@ -1,0 +1,706 @@
+{
+  "note": "Directory of public job boards the agent may choose from. Verified with scripts/check_boards.py.",
+  "companies": [
+    {
+      "slug": "stripe",
+      "name": "Stripe",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "payments",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "affirm",
+      "name": "Affirm",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "brex",
+      "name": "Brex",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech"
+      ]
+    },
+    {
+      "slug": "robinhood",
+      "name": "Robinhood",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "coinbase",
+      "name": "Coinbase",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "crypto"
+      ]
+    },
+    {
+      "slug": "plaid",
+      "name": "Plaid",
+      "provider": "ashby",
+      "sectors": [
+        "fintech",
+        "data"
+      ]
+    },
+    {
+      "slug": "ramp",
+      "name": "Ramp",
+      "provider": "ashby",
+      "sectors": [
+        "fintech"
+      ]
+    },
+    {
+      "slug": "anthropic",
+      "name": "Anthropic",
+      "provider": "greenhouse",
+      "sectors": [
+        "ai"
+      ]
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "provider": "ashby",
+      "sectors": [
+        "ai"
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "provider": "ashby",
+      "sectors": [
+        "ai",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "databricks",
+      "name": "Databricks",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "ai",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "datadog",
+      "name": "Datadog",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "devtools",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "mongodb",
+      "name": "MongoDB",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "palantir",
+      "name": "Palantir",
+      "provider": "lever",
+      "sectors": [
+        "data",
+        "ai",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "gitlab",
+      "name": "GitLab",
+      "provider": "greenhouse",
+      "sectors": [
+        "devtools"
+      ]
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "provider": "greenhouse",
+      "sectors": [
+        "design",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "provider": "ashby",
+      "sectors": [
+        "productivity",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "linear",
+      "name": "Linear",
+      "provider": "ashby",
+      "sectors": [
+        "devtools",
+        "productivity"
+      ]
+    },
+    {
+      "slug": "airbnb",
+      "name": "Airbnb",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "marketplace",
+        "travel"
+      ]
+    },
+    {
+      "slug": "instacart",
+      "name": "Instacart",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "marketplace"
+      ]
+    },
+    {
+      "slug": "lyft",
+      "name": "Lyft",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "marketplace"
+      ]
+    },
+    {
+      "slug": "duolingo",
+      "name": "Duolingo",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "education"
+      ]
+    },
+    {
+      "slug": "pinterest",
+      "name": "Pinterest",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "social",
+        "media"
+      ]
+    },
+    {
+      "slug": "reddit",
+      "name": "Reddit",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "social",
+        "media"
+      ]
+    },
+    {
+      "slug": "discord",
+      "name": "Discord",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "social"
+      ]
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "provider": "lever",
+      "sectors": [
+        "consumer",
+        "media"
+      ]
+    },
+    {
+      "slug": "squarespace",
+      "name": "Squarespace",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "provider": "greenhouse",
+      "sectors": [
+        "productivity",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "chime",
+      "name": "Chime",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "sofi",
+      "name": "SoFi",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "betterment",
+      "name": "Betterment",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech"
+      ]
+    },
+    {
+      "slug": "wealthfront",
+      "name": "Wealthfront",
+      "provider": "lever",
+      "sectors": [
+        "fintech"
+      ]
+    },
+    {
+      "slug": "mercury",
+      "name": "Mercury",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech"
+      ]
+    },
+    {
+      "slug": "toast",
+      "name": "Toast",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "restaurants"
+      ]
+    },
+    {
+      "slug": "carta",
+      "name": "Carta",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "gusto",
+      "name": "Gusto",
+      "provider": "greenhouse",
+      "sectors": [
+        "fintech",
+        "hr"
+      ]
+    },
+    {
+      "slug": "deel",
+      "name": "Deel",
+      "provider": "ashby",
+      "sectors": [
+        "hr",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "nerdwallet",
+      "name": "NerdWallet",
+      "provider": "ashby",
+      "sectors": [
+        "fintech",
+        "consumer",
+        "media"
+      ]
+    },
+    {
+      "slug": "circle",
+      "name": "Circle",
+      "provider": "ashby",
+      "sectors": [
+        "crypto",
+        "fintech",
+        "payments"
+      ]
+    },
+    {
+      "slug": "stash",
+      "name": "Stash",
+      "provider": "ashby",
+      "sectors": [
+        "fintech",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "moderntreasury",
+      "name": "Modern Treasury",
+      "provider": "ashby",
+      "sectors": [
+        "fintech",
+        "payments"
+      ]
+    },
+    {
+      "slug": "scaleai",
+      "name": "Scale AI",
+      "provider": "greenhouse",
+      "sectors": [
+        "ai",
+        "data"
+      ]
+    },
+    {
+      "slug": "cohere",
+      "name": "Cohere",
+      "provider": "ashby",
+      "sectors": [
+        "ai"
+      ]
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "provider": "ashby",
+      "sectors": [
+        "ai",
+        "media"
+      ]
+    },
+    {
+      "slug": "harvey",
+      "name": "Harvey",
+      "provider": "ashby",
+      "sectors": [
+        "ai",
+        "legal"
+      ]
+    },
+    {
+      "slug": "hex",
+      "name": "Hex",
+      "provider": "ashby",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "fivetran",
+      "name": "Fivetran",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "sigmacomputing",
+      "name": "Sigma Computing",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "clickhouse",
+      "name": "ClickHouse",
+      "provider": "ashby",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "cockroachlabs",
+      "name": "Cockroach Labs",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "confluent",
+      "name": "Confluent",
+      "provider": "ashby",
+      "sectors": [
+        "data",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "amplitude",
+      "name": "Amplitude",
+      "provider": "ashby",
+      "sectors": [
+        "data",
+        "product analytics"
+      ]
+    },
+    {
+      "slug": "mixpanel",
+      "name": "Mixpanel",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "product analytics"
+      ]
+    },
+    {
+      "slug": "fullstory",
+      "name": "FullStory",
+      "provider": "ashby",
+      "sectors": [
+        "data",
+        "product analytics"
+      ]
+    },
+    {
+      "slug": "dataiku",
+      "name": "Dataiku",
+      "provider": "greenhouse",
+      "sectors": [
+        "data",
+        "ai",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel",
+      "provider": "greenhouse",
+      "sectors": [
+        "devtools"
+      ]
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "provider": "ashby",
+      "sectors": [
+        "devtools",
+        "data"
+      ]
+    },
+    {
+      "slug": "grafanalabs",
+      "name": "Grafana Labs",
+      "provider": "greenhouse",
+      "sectors": [
+        "devtools",
+        "data"
+      ]
+    },
+    {
+      "slug": "sentry",
+      "name": "Sentry",
+      "provider": "ashby",
+      "sectors": [
+        "devtools"
+      ]
+    },
+    {
+      "slug": "twilio",
+      "name": "Twilio",
+      "provider": "greenhouse",
+      "sectors": [
+        "devtools",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "asana",
+      "name": "Asana",
+      "provider": "greenhouse",
+      "sectors": [
+        "productivity",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "airtable",
+      "name": "Airtable",
+      "provider": "greenhouse",
+      "sectors": [
+        "productivity",
+        "data"
+      ]
+    },
+    {
+      "slug": "webflow",
+      "name": "Webflow",
+      "provider": "ashby",
+      "sectors": [
+        "design",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "zapier",
+      "name": "Zapier",
+      "provider": "ashby",
+      "sectors": [
+        "productivity",
+        "devtools"
+      ]
+    },
+    {
+      "slug": "calendly",
+      "name": "Calendly",
+      "provider": "greenhouse",
+      "sectors": [
+        "productivity"
+      ]
+    },
+    {
+      "slug": "samsara",
+      "name": "Samsara",
+      "provider": "greenhouse",
+      "sectors": [
+        "iot",
+        "enterprise",
+        "data"
+      ]
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "provider": "greenhouse",
+      "sectors": [
+        "devtools",
+        "security"
+      ]
+    },
+    {
+      "slug": "okta",
+      "name": "Okta",
+      "provider": "greenhouse",
+      "sectors": [
+        "security",
+        "enterprise"
+      ]
+    },
+    {
+      "slug": "seatgeek",
+      "name": "SeatGeek",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "marketplace"
+      ]
+    },
+    {
+      "slug": "peloton",
+      "name": "Peloton",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "health"
+      ]
+    },
+    {
+      "slug": "oscar",
+      "name": "Oscar Health",
+      "provider": "greenhouse",
+      "sectors": [
+        "health",
+        "insurance"
+      ]
+    },
+    {
+      "slug": "zocdoc",
+      "name": "Zocdoc",
+      "provider": "greenhouse",
+      "sectors": [
+        "health",
+        "consumer"
+      ]
+    },
+    {
+      "slug": "flatironhealth",
+      "name": "Flatiron Health",
+      "provider": "greenhouse",
+      "sectors": [
+        "health",
+        "data"
+      ]
+    },
+    {
+      "slug": "nextdoor",
+      "name": "Nextdoor",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "social"
+      ]
+    },
+    {
+      "slug": "quora",
+      "name": "Quora",
+      "provider": "ashby",
+      "sectors": [
+        "consumer",
+        "media"
+      ]
+    },
+    {
+      "slug": "roblox",
+      "name": "Roblox",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "gaming"
+      ]
+    },
+    {
+      "slug": "doordashusa",
+      "name": "DoorDash",
+      "provider": "greenhouse",
+      "sectors": [
+        "consumer",
+        "marketplace"
+      ]
+    },
+    {
+      "slug": "ro",
+      "name": "Ro",
+      "provider": "lever",
+      "sectors": [
+        "health",
+        "consumer"
+      ]
+    }
+  ]
+}

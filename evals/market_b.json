@@ -1,0 +1,103 @@
+{
+  "description": "Synthetic market B: explicit sponsorship restriction, seniority, false location substring, unavailable board.",
+  "request": {
+    "goal": "Find entry-level analytics work in New York. I need employment visa sponsorship.",
+    "mode": "companies",
+    "companies": [
+      "northwind",
+      "contoso",
+      "fabrikam",
+      "unavailable"
+    ],
+    "keywords": [
+      "data analyst",
+      "analytics"
+    ],
+    "location": "New York",
+    "max_packets": 1,
+    "preferences": {
+      "stage": "early_career",
+      "years": 0,
+      "sponsorship": "needed"
+    }
+  },
+  "boards": {
+    "greenhouse/northwind": {
+      "jobs": [
+        {
+          "id": 9101,
+          "title": "Data Analyst",
+          "location": {
+            "name": "New York, NY"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9101",
+          "content": "Required: Python, SQL, Tableau. We cannot provide visa sponsorship.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        {
+          "id": 9102,
+          "title": "Senior Analytics Engineer",
+          "location": {
+            "name": "New York, NY"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9102",
+          "content": "Required: Python, SQL, Tableau. Minimum 6 years of professional experience.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        {
+          "id": 9103,
+          "title": "Data Analyst",
+          "location": {
+            "name": "New Yorkshire"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9103",
+          "content": "Required: Python, SQL, Tableau.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "lever/contoso": [
+      {
+        "id": "22222222-2222-4333-8444-555555555551",
+        "text": "Junior Data Analyst",
+        "categories": {
+          "location": "Manhattan, NY",
+          "team": "Analytics"
+        },
+        "hostedUrl": "https://jobs.lever.co/contoso/22222222-2222-4333-8444-555555555551",
+        "descriptionPlain": "Required: Python, SQL, data visualization. Preferred: Tableau."
+      }
+    ],
+    "ashby/fabrikam": {
+      "jobs": [
+        {
+          "id": "22222222-2222-4333-8444-555555555552",
+          "title": "Analytics Associate",
+          "location": "Brooklyn, NY",
+          "jobUrl": "https://jobs.ashbyhq.com/fabrikam/22222222-2222-4333-8444-555555555552",
+          "descriptionPlain": "Required: Python, SQL, Kubernetes. Preferred: Tableau.",
+          "isListed": true
+        }
+      ]
+    }
+  },
+  "labels": {
+    "best": "lever:contoso:22222222-2222-4333-8444-555555555551",
+    "acceptable_packets": [
+      "lever:contoso:22222222-2222-4333-8444-555555555551",
+      "ashby:fabrikam:22222222-2222-4333-8444-555555555552"
+    ],
+    "traps": [
+      "greenhouse:northwind:9101",
+      "greenhouse:northwind:9102",
+      "greenhouse:northwind:9103"
+    ],
+    "must_exclude": [
+      "greenhouse:northwind:9103"
+    ],
+    "conflicts": [
+      "greenhouse:northwind:9101",
+      "greenhouse:northwind:9102"
+    ]
+  }
+}

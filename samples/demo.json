@@ -1,0 +1,15 @@
+{
+ "resume": "MAYA CHEN | Data Science Student\nExperience: Document AI Internship\n- Contributed to a Python OCR pipeline for document processing.\n- Evaluated translation quality on 200 documents using SQL and Python.\nExperience: University Research\n- Built a dashboard in Tableau to summarize survey responses.\nEducation\n- MS in Data Science, expected graduation May 2027",
+ "supplement": "",
+ "jobs": {
+  "Data analyst": "Required: Python, SQL, data quality evaluation and visualization. Preferred: Tableau.",
+  "AI infrastructure": "Required: Python, asynchronous workflow orchestration, Kubernetes. Preferred: OCR and SQL."
+ },
+ "clarification": "During the Document AI Internship, I used Temporal to support asynchronous document processing workflows. I did not design the infrastructure or use Kubernetes.",
+ "hunt": {
+  "goal": "Data analyst or analytics roles (intern or new grad) in New York, ideally fintech or data companies",
+  "companies": "",
+  "keywords": "data analyst, analytics, data science, business analyst",
+  "location": "New York"
+ }
+}

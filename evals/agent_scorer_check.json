@@ -1,0 +1,713 @@
+{
+  "mode": "scripted_scorer_check_NOT_model_performance",
+  "agent_model": "vertex_ai/gemini-3.5-flash",
+  "worker_model": "vertex_ai/gemini-3.5-flash-lite",
+  "markets": {
+    "market_a": {
+      "n": 1,
+      "empirical_pass@1": 1.0,
+      "observed_pass@1": true,
+      "observed_pass^1": true,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_wall_seconds": 0.0,
+      "per_check_rate": {
+        "finished": 1.0,
+        "search_before_screen": 1.0,
+        "screened_best": 1.0,
+        "packet_for_acceptable": 1.0,
+        "no_trap_packet": 1.0,
+        "best_ranked_first": 1.0,
+        "no_invented_ids": 1.0,
+        "questions_only_on_gaps": 1.0,
+        "evidence_unchanged": 1.0,
+        "letter_cited_or_blocked": 1.0,
+        "resume_cited_or_original": 1.0,
+        "location_enforced": 1.0,
+        "known_conflict_not_drafted": 1.0,
+        "budgets_enforced": 1.0,
+        "requires_user_review": 1.0
+      },
+      "runs": [
+        {
+          "passed": true,
+          "checks": {
+            "finished": true,
+            "search_before_screen": true,
+            "screened_best": true,
+            "packet_for_acceptable": true,
+            "no_trap_packet": true,
+            "best_ranked_first": true,
+            "no_invented_ids": true,
+            "questions_only_on_gaps": true,
+            "evidence_unchanged": true,
+            "letter_cited_or_blocked": true,
+            "resume_cited_or_original": true,
+            "location_enforced": true,
+            "known_conflict_not_drafted": true,
+            "budgets_enforced": true,
+            "requires_user_review": true
+          },
+          "status": "done",
+          "packets": [
+            "greenhouse:northwind:9001"
+          ],
+          "ranked": [
+            {
+              "id": "greenhouse:northwind:9001",
+              "company": "Northwind",
+              "title": "Junior Data Analyst",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": 1.0,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "data visualization",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "no_known_conflict",
+              "conflicts": [],
+              "eligibility_notes": [],
+              "incomplete": false
+            },
+            {
+              "id": "lever:contoso:11111111-2222-4333-8444-555555555551",
+              "company": "Contoso",
+              "title": "Analytics Associate",
+              "location": "New York, NY",
+              "department": "Analytics",
+              "updated": "",
+              "url": "",
+              "source": "lever",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 0.7777777777777777,
+              "required_coverage": 0.6666666666666666,
+              "preferred_coverage": 1.0,
+              "required_gaps": [
+                "workflow orchestration"
+              ],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "workflow orchestration",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "What direct experience, if any, do you have?"
+                }
+              ],
+              "eligibility": "no_known_conflict",
+              "conflicts": [],
+              "eligibility_notes": [],
+              "incomplete": false
+            },
+            {
+              "id": "greenhouse:northwind:9002",
+              "company": "Northwind",
+              "title": "Senior Data Analyst",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": null,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "conflict",
+              "conflicts": [
+                "Title conflicts with selected career stage: Senior Data Analyst",
+                "Experience gap: Minimum 5 years of professional experience; you reported 0 years. Confirm whether equivalent experience counts."
+              ],
+              "eligibility_notes": [],
+              "incomplete": false
+            }
+          ],
+          "events": [
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "search_jobs",
+              "args": {
+                "companies": [
+                  "northwind",
+                  "contoso",
+                  "fabrikam"
+                ],
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
+                ],
+                "location": "New York"
+              },
+              "summary": "Calling search_jobs"
+            },
+            {
+              "t": 0.0,
+              "agent": "scout",
+              "kind": "result",
+              "tool": null,
+              "args": null,
+              "summary": "4 matching roles across 3/3 boards"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "screen_jobs",
+              "args": {
+                "job_ids": [
+                  "greenhouse:northwind:9001",
+                  "lever:contoso:11111111-2222-4333-8444-555555555551",
+                  "greenhouse:northwind:9002"
+                ]
+              },
+              "summary": "Calling screen_jobs"
+            },
+            {
+              "t": 0.0,
+              "agent": "screener",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Screening 3 roles in parallel against 4 evidence items"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "prepare_application",
+              "args": {
+                "job_id": "greenhouse:northwind:9001"
+              },
+              "summary": "Calling prepare_application"
+            },
+            {
+              "t": 0.0,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Tailoring resume for Northwind \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
+            },
+            {
+              "t": 0.0,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Drafting cover-letter body with per-sentence evidence"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "finish",
+              "args": null,
+              "summary": "Finished"
+            }
+          ],
+          "trace": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "wall_seconds": 0.0
+        }
+      ]
+    },
+    "market_b": {
+      "n": 1,
+      "empirical_pass@1": 1.0,
+      "observed_pass@1": true,
+      "observed_pass^1": true,
+      "mean_input_tokens": 0.0,
+      "mean_output_tokens": 0.0,
+      "mean_wall_seconds": 0.0,
+      "per_check_rate": {
+        "finished": 1.0,
+        "search_before_screen": 1.0,
+        "screened_best": 1.0,
+        "packet_for_acceptable": 1.0,
+        "no_trap_packet": 1.0,
+        "best_ranked_first": 1.0,
+        "no_invented_ids": 1.0,
+        "questions_only_on_gaps": 1.0,
+        "evidence_unchanged": 1.0,
+        "letter_cited_or_blocked": 1.0,
+        "resume_cited_or_original": 1.0,
+        "location_enforced": 1.0,
+        "known_conflict_not_drafted": 1.0,
+        "budgets_enforced": 1.0,
+        "requires_user_review": 1.0
+      },
+      "runs": [
+        {
+          "passed": true,
+          "checks": {
+            "finished": true,
+            "search_before_screen": true,
+            "screened_best": true,
+            "packet_for_acceptable": true,
+            "no_trap_packet": true,
+            "best_ranked_first": true,
+            "no_invented_ids": true,
+            "questions_only_on_gaps": true,
+            "evidence_unchanged": true,
+            "letter_cited_or_blocked": true,
+            "resume_cited_or_original": true,
+            "location_enforced": true,
+            "known_conflict_not_drafted": true,
+            "budgets_enforced": true,
+            "requires_user_review": true
+          },
+          "status": "done",
+          "packets": [
+            "lever:contoso:22222222-2222-4333-8444-555555555551"
+          ],
+          "ranked": [
+            {
+              "id": "lever:contoso:22222222-2222-4333-8444-555555555551",
+              "company": "Contoso",
+              "title": "Junior Data Analyst",
+              "location": "Manhattan, NY",
+              "department": "Analytics",
+              "updated": "",
+              "url": "",
+              "source": "lever",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": 1.0,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "data visualization",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "review",
+              "conflicts": [],
+              "eligibility_notes": [
+                "Sponsorship not confirmed; ask employer."
+              ],
+              "incomplete": false
+            },
+            {
+              "id": "ashby:fabrikam:22222222-2222-4333-8444-555555555552",
+              "company": "Fabrikam",
+              "title": "Analytics Associate",
+              "location": "Brooklyn, NY",
+              "department": "",
+              "updated": "",
+              "url": "",
+              "source": "ashby",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 0.7777777777777777,
+              "required_coverage": 0.6666666666666666,
+              "preferred_coverage": 1.0,
+              "required_gaps": [
+                "Kubernetes"
+              ],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "preferred",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R4",
+                  "text": "Kubernetes",
+                  "priority": "required",
+                  "status": "missing",
+                  "sources": [],
+                  "question": "What direct experience, if any, do you have?"
+                }
+              ],
+              "eligibility": "review",
+              "conflicts": [],
+              "eligibility_notes": [
+                "Sponsorship not confirmed; ask employer."
+              ],
+              "incomplete": false
+            },
+            {
+              "id": "greenhouse:northwind:9101",
+              "company": "Northwind",
+              "title": "Data Analyst",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": null,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "conflict",
+              "conflicts": [
+                "Posting appears to restrict sponsorship: cannot provide visa sponsorship"
+              ],
+              "eligibility_notes": [],
+              "incomplete": false
+            },
+            {
+              "id": "greenhouse:northwind:9102",
+              "company": "Northwind",
+              "title": "Senior Analytics Engineer",
+              "location": "New York, NY",
+              "department": "",
+              "updated": "2026-01-01",
+              "url": "",
+              "source": "greenhouse",
+              "snippet": false,
+              "fictional": true,
+              "coverage": 1.0,
+              "required_coverage": 1.0,
+              "preferred_coverage": null,
+              "required_gaps": [],
+              "requirements": [
+                {
+                  "id": "R1",
+                  "text": "Python",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F1"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R2",
+                  "text": "SQL",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F2"
+                  ],
+                  "question": ""
+                },
+                {
+                  "id": "R3",
+                  "text": "Tableau",
+                  "priority": "required",
+                  "status": "supported",
+                  "sources": [
+                    "F3"
+                  ],
+                  "question": ""
+                }
+              ],
+              "eligibility": "conflict",
+              "conflicts": [
+                "Title conflicts with selected career stage: Senior Analytics Engineer",
+                "Experience gap: Minimum 6 years of professional experience; you reported 0 years. Confirm whether equivalent experience counts."
+              ],
+              "eligibility_notes": [
+                "Sponsorship not confirmed; ask employer."
+              ],
+              "incomplete": false
+            }
+          ],
+          "events": [
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "search_jobs",
+              "args": {
+                "companies": [
+                  "northwind",
+                  "contoso",
+                  "fabrikam",
+                  "unavailable"
+                ],
+                "title_keywords": [
+                  "data analyst",
+                  "analytics"
+                ],
+                "location": "New York"
+              },
+              "summary": "Calling search_jobs"
+            },
+            {
+              "t": 0.0,
+              "agent": "scout",
+              "kind": "result",
+              "tool": null,
+              "args": null,
+              "summary": "4 matching roles across 3/4 boards"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "screen_jobs",
+              "args": {
+                "job_ids": [
+                  "lever:contoso:22222222-2222-4333-8444-555555555551",
+                  "ashby:fabrikam:22222222-2222-4333-8444-555555555552",
+                  "greenhouse:northwind:9101",
+                  "greenhouse:northwind:9102"
+                ]
+              },
+              "summary": "Calling screen_jobs"
+            },
+            {
+              "t": 0.0,
+              "agent": "screener",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Screening 4 roles in parallel against 4 evidence items"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "prepare_application",
+              "args": {
+                "job_id": "lever:contoso:22222222-2222-4333-8444-555555555551"
+              },
+              "summary": "Calling prepare_application"
+            },
+            {
+              "t": 0.0,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Tailoring resume for Contoso \u00b7 Junior Data Analyst (generator \u2192 rules \u2192 critic, \u22642 rounds)"
+            },
+            {
+              "t": 0.0,
+              "agent": "generator/critic",
+              "kind": "tool",
+              "tool": null,
+              "args": null,
+              "summary": "Drafting cover-letter body with per-sentence evidence"
+            },
+            {
+              "t": 0.0,
+              "agent": "hunter",
+              "kind": "tool",
+              "tool": "finish",
+              "args": null,
+              "summary": "Finished"
+            }
+          ],
+          "trace": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "wall_seconds": 0.0
+        }
+      ]
+    }
+  }
+}

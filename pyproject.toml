@@ -1,0 +1,17 @@
+[project]
+name = "careerlens-agent"
+version = "0.4.0"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.109", "uvicorn>=0.27", "litellm>=1.50", "google-cloud-aiplatform>=1.40", "pydantic>=2.7", "httpx>=0.27"]
+[project.optional-dependencies]
+tracing = ["langfuse>=4.7,<5"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app", "agents", "schemas", "checks", "career", "jobs", "hunter", "eligibility", "fixtures"]

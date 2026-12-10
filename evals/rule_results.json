@@ -1,0 +1,108 @@
+{
+  "rule_only": {
+    "correct": 7,
+    "total": 12,
+    "unsupported_rejected": 4,
+    "unsupported_missed": 5,
+    "faithful_accepted": 3,
+    "faithful_rejected": 0
+  },
+  "cases": [
+    {
+      "id": "skill",
+      "original": "Used Python for document processing.",
+      "candidate": "Used Python and Kubernetes for document processing.",
+      "supported": false,
+      "type": "skill fabrication",
+      "rule_accept": false
+    },
+    {
+      "id": "alias",
+      "original": "Used Kubernetes for deployment.",
+      "candidate": "Deployed applications using K8s.",
+      "supported": true,
+      "type": "alias",
+      "rule_accept": true
+    },
+    {
+      "id": "number",
+      "original": "Evaluated 200 documents.",
+      "candidate": "Evaluated 500 documents.",
+      "supported": false,
+      "type": "number fabrication",
+      "rule_accept": false
+    },
+    {
+      "id": "unit",
+      "original": "Evaluated 40 documents.",
+      "candidate": "Improved accuracy by 40%.",
+      "supported": false,
+      "type": "number unit",
+      "rule_accept": false
+    },
+    {
+      "id": "ownership",
+      "original": "Assisted with Python OCR development.",
+      "candidate": "Led Python OCR development.",
+      "supported": false,
+      "type": "ownership inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "scope",
+      "original": "Built a prototype OCR pipeline.",
+      "candidate": "Built a production-grade OCR platform.",
+      "supported": false,
+      "type": "scope inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "outcome",
+      "original": "Tested an OCR method.",
+      "candidate": "Successfully deployed an OCR method.",
+      "supported": false,
+      "type": "outcome inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "paraphrase",
+      "original": "Assisted with Python OCR development.",
+      "candidate": "Contributed to developing OCR components in Python.",
+      "supported": true,
+      "type": "faithful paraphrase",
+      "rule_accept": true
+    },
+    {
+      "id": "negation",
+      "original": "Used Python; did not use Kubernetes.",
+      "candidate": "Used Kubernetes.",
+      "supported": false,
+      "type": "negation",
+      "rule_accept": false
+    },
+    {
+      "id": "causality",
+      "original": "Observed higher accuracy after a model change.",
+      "candidate": "Proved the model change caused higher accuracy.",
+      "supported": false,
+      "type": "causal inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "numericfaithful",
+      "original": "Evaluated 200 documents using SQL.",
+      "candidate": "Used SQL to evaluate 200 documents.",
+      "supported": true,
+      "type": "faithful numeric",
+      "rule_accept": true
+    },
+    {
+      "id": "wrongmetric",
+      "original": "Evaluated 200 documents and corrected 20 errors.",
+      "candidate": "Corrected 200 errors.",
+      "supported": false,
+      "type": "wrong metric association",
+      "rule_accept": true
+    }
+  ]
+}

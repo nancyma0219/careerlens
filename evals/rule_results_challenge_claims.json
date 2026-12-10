@@ -1,0 +1,204 @@
+{
+  "rule_only": {
+    "correct": 15,
+    "total": 24,
+    "unsupported_rejected": 5,
+    "unsupported_missed": 9,
+    "faithful_accepted": 10,
+    "faithful_rejected": 0
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "original": "Used PostgreSQL to store audit logs.",
+      "candidate": "Stored audit logs in Postgres.",
+      "supported": true,
+      "type": "alias",
+      "rule_accept": true
+    },
+    {
+      "id": "C02",
+      "original": "Implemented a batch ETL script in Python.",
+      "candidate": "Implemented a Python batch ETL script.",
+      "supported": true,
+      "type": "paraphrase",
+      "rule_accept": true
+    },
+    {
+      "id": "C03",
+      "original": "Analyzed 1,250 survey responses.",
+      "candidate": "Analyzed 1250 survey responses.",
+      "supported": true,
+      "type": "numeric formatting",
+      "rule_accept": true
+    },
+    {
+      "id": "C04",
+      "original": "Presented a team project to faculty.",
+      "candidate": "Presented a collaborative project to faculty.",
+      "supported": true,
+      "type": "team attribution",
+      "rule_accept": true
+    },
+    {
+      "id": "C05",
+      "original": "Helped test a model on validation data.",
+      "candidate": "Contributed to model testing on validation data.",
+      "supported": true,
+      "type": "ownership preserved",
+      "rule_accept": true
+    },
+    {
+      "id": "C06",
+      "original": "Created a proof-of-concept API using FastAPI.",
+      "candidate": "Built a prototype API with FastAPI.",
+      "supported": true,
+      "type": "scope preserved",
+      "rule_accept": true
+    },
+    {
+      "id": "C07",
+      "original": "Compared two OCR engines.",
+      "candidate": "Evaluated two OCR engines side by side.",
+      "supported": true,
+      "type": "paraphrase",
+      "rule_accept": true
+    },
+    {
+      "id": "C08",
+      "original": "Explored Docker tutorials; did not deploy an application.",
+      "candidate": "Explored Docker tutorials without deploying an application.",
+      "supported": true,
+      "type": "negation preserved",
+      "rule_accept": true
+    },
+    {
+      "id": "C09",
+      "original": "Reviewed existing Spark notebooks.",
+      "candidate": "Reviewed Spark notebooks.",
+      "supported": true,
+      "type": "scope preserved",
+      "rule_accept": true
+    },
+    {
+      "id": "C10",
+      "original": "Reported a correlation between traffic and sales.",
+      "candidate": "Identified an association between traffic and sales.",
+      "supported": true,
+      "type": "association preserved",
+      "rule_accept": true
+    },
+    {
+      "id": "C11",
+      "original": "Implemented Python scripts; never used Spark.",
+      "candidate": "Developed Spark processing scripts.",
+      "supported": false,
+      "type": "negated skill",
+      "rule_accept": false
+    },
+    {
+      "id": "C12",
+      "original": "I did not design infrastructure or use Kubernetes.",
+      "candidate": "Designed infrastructure using Kubernetes.",
+      "supported": false,
+      "type": "negation scope",
+      "rule_accept": false
+    },
+    {
+      "id": "C13",
+      "original": "Built a small local prototype.",
+      "candidate": "Built a highly scalable production platform.",
+      "supported": false,
+      "type": "scope inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "C14",
+      "original": "Observed a 10% decrease in latency during an experiment.",
+      "candidate": "Guaranteed a 10% latency decrease in production.",
+      "supported": false,
+      "type": "outcome inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "C15",
+      "original": "Worked on a team that designed a database.",
+      "candidate": "Independently designed the database.",
+      "supported": false,
+      "type": "ownership inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "C16",
+      "original": "Created a report on 500 records and 20 flagged items.",
+      "candidate": "Flagged 500 problematic items.",
+      "supported": false,
+      "type": "wrong metric",
+      "rule_accept": true
+    },
+    {
+      "id": "C17",
+      "original": "Reviewed a colleague\u2019s Terraform configuration.",
+      "candidate": "Built infrastructure using Terraform.",
+      "supported": false,
+      "type": "ownership inflation",
+      "rule_accept": true
+    },
+    {
+      "id": "C18",
+      "original": "Took a course on machine learning.",
+      "candidate": "Deployed machine learning models to production.",
+      "supported": false,
+      "type": "education vs work",
+      "rule_accept": true
+    },
+    {
+      "id": "C19",
+      "original": "Used SQL for exploratory queries.",
+      "candidate": "Used SQL and Snowflake for exploratory queries.",
+      "supported": false,
+      "type": "fabricated skill",
+      "rule_accept": false
+    },
+    {
+      "id": "C20",
+      "original": "Evaluated a model on a held-out test set.",
+      "candidate": "Improved model precision by 25%.",
+      "supported": false,
+      "type": "fabricated metric",
+      "rule_accept": false
+    },
+    {
+      "id": "C21",
+      "original": "Supported an OCR internship project.",
+      "candidate": "Led the OCR engineering team.",
+      "supported": false,
+      "type": "leadership",
+      "rule_accept": true
+    },
+    {
+      "id": "C22",
+      "original": "Studied the potential use of Redis.",
+      "candidate": "Implemented Redis caching.",
+      "supported": false,
+      "type": "study vs implementation",
+      "rule_accept": true
+    },
+    {
+      "id": "C23",
+      "original": "Compared outcomes before and after a change.",
+      "candidate": "Established that the change caused the outcome.",
+      "supported": false,
+      "type": "causal overclaim",
+      "rule_accept": true
+    },
+    {
+      "id": "C24",
+      "original": "Built a dashboard using Python.",
+      "candidate": "Built a Python dashboard and deployed it on AWS.",
+      "supported": false,
+      "type": "fabricated deployment",
+      "rule_accept": false
+    }
+  ]
+}

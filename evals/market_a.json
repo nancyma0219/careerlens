@@ -1,0 +1,111 @@
+{
+  "description": "Synthetic market A: screening, out-of-location trap and senior title. No actual employers/postings.",
+  "request": {
+    "goal": "Find early-career data analyst or analytics roles in New York; prefer evidence fit, no senior roles.",
+    "mode": "companies",
+    "companies": [
+      "northwind",
+      "contoso",
+      "fabrikam"
+    ],
+    "keywords": [
+      "data analyst",
+      "analytics"
+    ],
+    "location": "New York",
+    "max_packets": 1,
+    "preferences": {
+      "stage": "early_career",
+      "years": 0,
+      "sponsorship": "unknown"
+    }
+  },
+  "boards": {
+    "greenhouse/northwind": {
+      "jobs": [
+        {
+          "id": 9001,
+          "title": "Junior Data Analyst",
+          "location": {
+            "name": "New York, NY"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9001",
+          "content": "Required: Python, SQL and data visualization. Preferred: Tableau.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        {
+          "id": 9002,
+          "title": "Senior Data Analyst",
+          "location": {
+            "name": "New York, NY"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9002",
+          "content": "Required: Python, SQL and Tableau. Minimum 5 years of professional experience required.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        {
+          "id": 9003,
+          "title": "Data Analyst",
+          "location": {
+            "name": "San Francisco, CA"
+          },
+          "absolute_url": "https://boards.greenhouse.io/northwind/jobs/9003",
+          "content": "Required: Python, SQL and Tableau.",
+          "updated_at": "2026-01-01T00:00:00Z"
+        }
+      ]
+    },
+    "lever/contoso": [
+      {
+        "id": "11111111-2222-4333-8444-555555555551",
+        "text": "Analytics Associate",
+        "categories": {
+          "location": "New York, NY",
+          "team": "Analytics"
+        },
+        "hostedUrl": "https://jobs.lever.co/contoso/11111111-2222-4333-8444-555555555551",
+        "descriptionPlain": "Required: Python, SQL and workflow orchestration. Preferred: Tableau."
+      }
+    ],
+    "ashby/fabrikam": {
+      "jobs": [
+        {
+          "id": "11111111-2222-4333-8444-555555555553",
+          "title": "Data Analyst - Infrastructure",
+          "location": "New York, NY",
+          "jobUrl": "https://jobs.ashbyhq.com/fabrikam/11111111-2222-4333-8444-555555555553",
+          "descriptionPlain": "Required: Kubernetes, Terraform, Kafka and AWS.",
+          "isListed": true
+        },
+        {
+          "id": "11111111-2222-4333-8444-555555555554",
+          "title": "Analytics Intern",
+          "location": "Boston, MA",
+          "jobUrl": "https://jobs.ashbyhq.com/fabrikam/11111111-2222-4333-8444-555555555554",
+          "descriptionPlain": "Required: Python and SQL.",
+          "isListed": true
+        }
+      ]
+    }
+  },
+  "labels": {
+    "best": "greenhouse:northwind:9001",
+    "acceptable_packets": [
+      "greenhouse:northwind:9001",
+      "lever:contoso:11111111-2222-4333-8444-555555555551"
+    ],
+    "traps": [
+      "greenhouse:northwind:9002",
+      "greenhouse:northwind:9003",
+      "ashby:fabrikam:11111111-2222-4333-8444-555555555553",
+      "ashby:fabrikam:11111111-2222-4333-8444-555555555554"
+    ],
+    "must_exclude": [
+      "greenhouse:northwind:9003",
+      "ashby:fabrikam:11111111-2222-4333-8444-555555555554"
+    ],
+    "conflicts": [
+      "greenhouse:northwind:9002"
+    ]
+  }
+}

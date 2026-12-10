@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.pem
+*credentials*.json
+evals/live_results.json
+docs/private/
+.DS_Store
+*.egg-info/

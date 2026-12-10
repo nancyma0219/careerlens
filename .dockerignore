@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.env
+*credentials*.json
+docs/private
+.DS_Store
+*.egg-info
